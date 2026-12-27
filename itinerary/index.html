@@ -594,15 +594,15 @@
                 isoDate: '2027-01-17',
                 shortDate: 'Jan 17',
                 weekday: 'Sun',
-                city: 'CUSCO',
-                headline: 'Final Full Day in Cusco + Prep for 03:15 AM Taxi & Tight Lima Connection',
+                city: 'CUSCO -> CUZ (PM)',
+                headline: 'Final Day in Cusco, 21:45 Evening Check-Out & Airport Ride for 12:05 AM Flight',
                 lodging: {
-                    type: 'staying',
-                    text: 'STAYING · HOTEL HACIENDA CUSCO (NIGHT 3/3 · OUT 03:15 AM)',
+                    type: 'conflict',
+                    text: '⚠ UPDATE TAXI FROM MON 03:15 AM -> SUN 21:45 (9:45 PM)!',
                     nightBooked: true
                 },
-                slots: { am: 'open', pm: 'open', eve: 'planned', night: 'lodging' },
-                hasCheckTransition: false,
+                slots: { am: 'open', pm: 'open', eve: 'gap', night: 'transit' },
+                hasCheckTransition: true,
                 events: [
                     {
                         time: '05:30',
@@ -612,27 +612,37 @@
                         code: 'INCLUDED',
                         title: 'Buffet Breakfast at Hotel Hacienda Cusco',
                         location: 'Calle Nueva Alta 643',
-                        notes: 'Last hotel breakfast (tomorrow’s pickup is at 03:15 AM).'
+                        notes: 'Last hotel breakfast in Cusco.'
                     },
                     {
                         time: '08:00',
                         endTime: '',
-                        kind: 'warn',
+                        kind: 'activity',
                         tag: 'ONLINE CHECK-IN · AC89',
                         code: '24H BEFORE FLIGHT',
-                        title: 'Check In Online for Air Canada AC89 (LIM -> YUL) & Get Boarding Pass!',
+                        title: 'Check In Online for Air Canada AC89 (LIM -> YUL)',
                         location: 'Air Canada App / Web (Opens 08:00 AM Sunday)',
-                        notes: 'CRITICAL for tomorrow’s 85-minute self-transfer in Lima — having your AC89 boarding pass 24h early is essential.'
+                        notes: 'Grab your mobile boarding pass 24h early.'
                     },
                     {
                         time: '10:00',
-                        endTime: '20:00',
+                        endTime: '21:30',
                         kind: 'open',
-                        tag: 'OPEN FINAL DAY',
-                        code: 'CUSCO',
-                        title: 'Open Final Sightseeing & Farewell Dinner in Cusco',
-                        location: 'Cusco',
-                        notes: 'Early night recommended before 03:15 AM airport taxi pickup. Notify Hotel Hacienda 24h front desk tonight about your 03:15 AM express check-out!'
+                        tag: 'OPEN DAY + LATE ROOM BASE',
+                        code: 'KEEP ROOM UNTIL ~21:45',
+                        title: 'Final Cusco Sightseeing, Dinner & Evening Pack/Rest in Room',
+                        location: 'Base: Hotel Hacienda Cusco Centro Histórico',
+                        notes: 'Perk of having the room booked through Jan 18: no 10:00 AM morning rush — keep your room all afternoon and evening to shower, pack, and rest before heading to the airport at 9:45 PM!'
+                    },
+                    {
+                        time: '21:45',
+                        endTime: '22:05',
+                        kind: 'gap',
+                        tag: 'ACTION NEEDED · RESCHEDULE TAXI!',
+                        code: 'CURRENTLY SET FOR MON 03:15 AM',
+                        title: 'Change Booking.com Taxi (#906415850) to Sun Jan 17 at 9:45 PM & Check Out',
+                        location: 'Hotel Hacienda Cusco -> Cusco Airport (CUZ)',
+                        notes: '12:05 AM Monday (LA 2222) is 5 minutes after midnight TONIGHT (Sunday night)! Your Booking.com airport taxi is still scheduled for Mon Jan 18 at 3:15 AM (3 hours after takeoff) — move that taxi pickup to Sun Jan 17 at ~9:45 PM (21:45) and check out at reception before leaving.'
                     }
                 ]
             },
@@ -643,44 +653,44 @@
                 shortDate: 'Jan 18',
                 weekday: 'Mon',
                 city: 'CUZ -> LIM -> YUL',
-                headline: '03:15 Taxi, 05:00 LATAM (CUZ->LIM), 85m Self-Transfer Crunch & 08:00 AC89 Home',
+                headline: '12:05 AM LATAM LA 2222 -> 6.5h Lima Buffer -> 08:00 AM Air Canada AC89 Home',
                 lodging: {
-                    type: 'conflict',
-                    text: '⚠ 85M SEPARATE-TICKET SELF-TRANSFER AT LIMA (06:35 -> 08:00)!',
+                    type: 'checkout',
+                    text: '6H 30M LIMA BUFFER (01:30 -> 08:00) · LANDS YUL 16:10',
                     nightBooked: null
                 },
-                slots: { am: 'gap', pm: 'transit', eve: 'planned', night: 'checkout' },
+                slots: { am: 'transit', pm: 'transit', eve: 'planned', night: 'checkout' },
                 hasCheckTransition: true,
                 events: [
                     {
-                        time: '03:15',
-                        endTime: '03:35',
+                        time: '00:05',
+                        endTime: '01:30',
                         kind: 'transit',
-                        tag: 'AIRPORT TAXI · BOOKED',
-                        code: 'EXPRESS CHECK-OUT · PAID',
-                        title: 'Booking.com Taxi: Hotel Hacienda Cusco -> Cusco Airport (CUZ)',
-                        location: 'Calle Nueva Alta 643 -> Alejandro Velasco Astete (CUZ)',
-                        notes: 'Check out at 24h front desk and meet driver at 03:15 AM (provider SMS sent ~01:15 AM).'
+                        tag: 'FLIGHT · LA 2222 (UPDATED)',
+                        code: '23KG BAG + 12KG CARRY-ON PAID',
+                        title: 'LATAM Peru LA 2222: Cusco (CUZ) -> Lima (LIM)',
+                        location: 'Airbus A320 · Nonstop (1h 25m) · Economy Light + Paid 23 kg Bag',
+                        notes: 'Departs 12:05 AM (5 mins past Sunday midnight). All 3 bags confirmed (personal item + 12 kg carry-on ≤55×35×25cm + paid 23 kg checked bag). Note: seat is unassigned — pick/confirm free seat when LATAM check-in opens 48h prior.'
                     },
                     {
-                        time: '05:00',
-                        endTime: '06:35',
-                        kind: 'transit',
-                        tag: 'FLIGHT · LA 2167',
-                        code: 'SEAT 11F · 23KG BAG PAID',
-                        title: 'LATAM Peru LA 2167: Cusco (CUZ) -> Lima (LIM)',
-                        location: 'Nonstop (1h 35m) · Economy Light + Paid 23 kg Bag & 12 kg Carry-On',
-                        notes: 'Lands Lima at 06:35 AM — see critical connection warning right below before checking a bag!'
+                        time: '01:30',
+                        endTime: '04:00',
+                        kind: 'warn',
+                        tag: 'OVERNIGHT LAYOVER · LIM',
+                        code: '6H 30M CONNECTION BUFFER!',
+                        title: 'Claim 23 kg Bag & Landside Wait Until Air Canada Opens at 04:00 AM',
+                        location: 'Jorge Chávez Intl (LIM) · Landside Terminal',
+                        notes: 'Zero tight-connection stress now! Claim your checked bag around 02:00 AM; Air Canada’s check-in & bag-drop counter opens 4h before departure (04:00 AM). Optional: book a 3–4h Sleepover™ Lima landside pod if you want bed sleep between 02:00–05:30 AM.'
                     },
                     {
-                        time: '06:35',
-                        endTime: '07:00!',
-                        kind: 'gap',
-                        tag: 'CRITICAL · 25-MIN BAG-DROP CRUNCH IN LIMA!',
-                        code: 'SEPARATE TICKETS',
-                        title: 'Only 85 Mins Between LA 2167 Landing (06:35) & AC89 Takeoff (08:00) — Bag Cutoff Is 07:00!',
-                        location: 'Jorge Chávez Intl (LIM) · Domestic Arrival -> Air Canada Intl Check-In',
-                        notes: 'Air Canada’s e-ticket closes international bag drop strictly 60 min before departure (07:00 AM) and gate at 07:15 AM! If you check a 23 kg bag on LA 2167, you only have 25 minutes from wheels-down (06:35) to deplane, wait at Lima baggage claim, and reach Air Canada’s counter before 07:00 AM — and any Cusco weather delay risks missing AC89 with no protection. Strong fix: either move LA 2167 to Sun Jan 17 evening, OR travel carry-on only (≤12 kg) with mobile AC89 boarding pass!'
+                        time: '04:00',
+                        endTime: '07:00',
+                        kind: 'transit',
+                        tag: 'AIR CANADA BAG DROP & SECURITY',
+                        code: 'OPENS 04:00 · CUTOFF 07:00',
+                        title: 'Drop 23 kg Bag at Air Canada & Clear Peru Exit Immigration',
+                        location: 'Jorge Chávez Intl (LIM) · International Departures',
+                        notes: 'Huge 3-hour window before the 07:00 AM international bag-drop cutoff.'
                     },
                     {
                         time: '08:00',
@@ -690,7 +700,7 @@
                         code: 'SEAT 24D · BOEING 787-8',
                         title: 'Air Canada AC89: Lima (LIM) -> Montreal (YUL)',
                         location: 'Nonstop · Duration 08h 10m · Economy Standard',
-                        notes: '1st checked bag FREE (23 kg, if dropped before 07:00 AM cutoff). Lands in Montreal at 16:10!'
+                        notes: '1st checked bag FREE (23 kg) + carry-on + personal item. Welcome back to Montreal at 16:10!'
                     }
                 ]
             }
@@ -776,7 +786,7 @@
                 <button type="button" class="metric-cell is-interactive ${totalGapItems > 0 ? 'has-alert' : 'has-warn'}" data-jump-filter="gaps">
                     <div class="metric-label"><span>RISKS &amp; ACTIONS</span><span>INSPECT ↗</span></div>
                     <div class="metric-value">${totalRiskItems} ALERTS</div>
-                    <div class="metric-sub">JAN 18 85M LAYOVER · US$220 TREK</div>
+                    <div class="metric-sub">JAN 17 TAXI TIME · US$220 TREK</div>
                 </button>
                 <div class="metric-cell">
                     <div class="metric-label"><span>GMAIL SYNCED</span><span>VERIFIED</span></div>
@@ -859,8 +869,8 @@
                 const hasWarn = !hasGap && warns > 0;
                 const hasOpen = !hasGap && !hasWarn && opens > 0;
                 const isToday = day.isoDate === todayIso;
-                // Open Day 2 (arrival + Sleepover + taxi + Cusco check-in), Day 4 (briefing + balance), and Day 11 (critical 85m Lima self-transfer) by default
-                const defaultOpen = isToday || day.id === 'jan-09' || day.id === 'jan-11' || day.id === 'jan-18';
+                // Open Day 2 (arrival + Sleepover + Cusco check-in), Day 10 (Sun night taxi update), and Day 11 (LA 2222 -> AC89) by default
+                const defaultOpen = isToday || day.id === 'jan-09' || day.id === 'jan-17' || day.id === 'jan-18';
 
                 const eventsHtml = day.events.map(ev => `
                     <div class="timeline-item" data-kind="${ev.kind}">
@@ -916,7 +926,7 @@
 
                             <div class="day-right">
                                 <span class="day-status-pill ${hasGap ? 'is-gap' : (hasWarn ? 'is-open-day' : (hasOpen ? 'is-open-day' : 'is-ok'))}">
-                                    ${hasGap ? `⚠ 85M LAYOVER RISK` : (hasWarn ? `! WATCH-OUT` : (hasOpen ? `OPEN FREE TIME` : `✓ LOCKED`))}
+                                    ${hasGap ? `⚠ UPDATE TAXI` : (hasWarn ? `! WATCH-OUT` : (hasOpen ? `OPEN FREE TIME` : `✓ LOCKED`))}
                                 </span>
                                 <span class="day-toggle-icon" aria-hidden="true">${defaultOpen ? '−' : '+'}</span>
                             </div>
