@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Trip Itinerary · Jan 08–18 | Xavier</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/xlogo.svg">
+
+    <!-- Google Fonts (matches portfolio design system) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="./itinerary.css">
+</head>
+<body>
+
+    <!-- Right HUD Ruler (hidden automatically on mobile) -->
+    <div class="hud-ruler" aria-hidden="true">
+        <div class="ruler-tick"><span>00</span></div>
+        <div class="ruler-tick"><span>05</span></div>
+        <div class="ruler-text">ITINERARY</div>
+        <div class="ruler-tick"><span>10</span></div>
+        <div class="ruler-tick"><span>15</span></div>
+        <div class="ruler-text">JAN 08–18</div>
+    </div>
+
+    <div class="site-wrapper">
+
+        <!-- Sticky HUD Navigation -->
+        <nav class="top-nav itin-nav draw-line-bottom">
+            <a href="../index.html" class="nav-brand" aria-label="Xavier — portfolio home">
+                <img src="../assets/xlogo.svg" alt="Xavier" class="nav-logo">
+            </a>
+            <div class="itin-nav-status">
+                <span class="status-dot"></span>
+                <span>PERU // JAN 08–18, 2027</span>
+                <span class="itin-nav-badge">UNLISTED</span>
+            </div>
+            <div class="nav-links">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero & Coverage Metrics -->
+        <header class="itin-hero draw-line-bottom">
+            <div class="itin-hero-main border-right">
+                <div class="hud-label">
+                    <span class="hud-number">00</span>
+                    <span class="hud-divider">/</span>
+                    <span class="hud-title">MONTREAL // LIMA // CUSCO · SALKANTAY &amp; MACHU PICCHU</span>
+                </div>
+                <h1 class="hero-title">Peru · Jan 08 — 18.</h1>
+                <p class="itin-hero-desc">
+                    Complete timeline synced from starred Gmail confirmations: all 4 flights, 2 Cusco airport taxis, Lima Sleepover pod, both Hotel Hacienda Cusco stays, and the 4-day Salkantay Trek + Huayna Picchu (Circuit 3-A).
+                </p>
+                <div class="itin-mock-note">
+                    <span><strong>BAGS OK ON ALL 4 FLIGHTS</strong> · Checked ≤23kg / 158cm · Carry-on ≤55×35×23cm &amp; ≤10kg · Personal item ≤43×33×16cm</span>
+                </div>
+            </div>
+
+            <div class="itin-metrics" id="itin-metrics">
+                <!-- Populated dynamically from TRIP_DAYS -->
+            </div>
+        </header>
+
+        <!-- 01 / Visual Calendar Matrix -->
+        <section class="calendar-section draw-line-bottom" aria-label="11-Day Coverage Calendar">
+            <div class="section-header">
+                <div class="hud-label">
+                    <span class="hud-number">01</span>
+                    <span class="hud-divider">/</span>
+                    <span class="hud-title">CALENDAR COVERAGE</span>
+                </div>
+                <div class="calendar-legend">
+                    <span class="legend-item"><i class="legend-swatch legend-swatch--planned"></i>PLANNED</span>
+                    <span class="legend-item"><i class="legend-swatch legend-swatch--transit"></i>TRANSIT</span>
+                    <span class="legend-item"><i class="legend-swatch legend-swatch--lodging"></i>HOTEL</span>
+                    <span class="legend-item"><i class="legend-swatch legend-swatch--open"></i>OPEN DAY</span>
+                    <span class="legend-item"><i class="legend-swatch legend-swatch--gap"></i>CONFLICT / HOLE</span>
+                </div>
+            </div>
+
+            <div class="calendar-strip-wrapper">
+                <div class="calendar-matrix" id="calendar-matrix" role="navigation" aria-label="Jump to trip day">
+                    <!-- Populated dynamically from TRIP_DAYS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 / Collapsible Daily Timelines -->
+        <section class="timeline-section" aria-label="Daily Collapsible Itinerary">
+            <div class="section-header">
+                <div class="hud-label">
+                    <span class="hud-number">02</span>
+                    <span class="hud-divider">/</span>
+                    <span class="hud-title">DAILY TIMELINE</span>
+                </div>
+                <div class="hud-subtitle" id="visible-count-label">SHOWING ALL 11 DAYS</div>
+            </div>
+
+            <!-- Sticky Mobile-Friendly Filter & Accordion Bar -->
+            <div class="itin-controls">
+                <div class="filter-group" role="tablist" aria-label="Filter itinerary days">
+                    <button type="button" class="filter-pill is-active" data-filter="all" id="filter-all">ALL DAYS</button>
+                    <button type="button" class="filter-pill" data-filter="gaps" id="filter-gaps">HAS GAPS</button>
+                    <button type="button" class="filter-pill" data-filter="lodging" id="filter-lodging">CHECK-IN / OUT</button>
+                </div>
+                <div class="control-actions">
+                    <button type="button" class="ctrl-btn" id="expand-all-btn">+ EXPAND ALL</button>
+                    <button type="button" class="ctrl-btn" id="collapse-all-btn">− COLLAPSE ALL</button>
+                </div>
+            </div>
+
+            <!-- Collapsible Days Container -->
+            <div class="days-list" id="days-list">
+                <!-- Populated dynamically from TRIP_DAYS -->
+            </div>
+        </section>
+
+        <!-- Compact Footer -->
+        <footer class="itin-footer">
+            <span>UNLISTED PAGE · NOINDEX</span>
+            <span>JAN 08 – JAN 18, 2027</span>
+            <a href="#" class="back-to-top" id="back-to-top">BACK TO TOP ↑</a>
+        </footer>
+
+    </div>
+
+    <!-- Accessibility FAB -->
+    <div class="a11y-fab-wrapper">
+        <div class="a11y-menu" id="a11y-menu">
+            <div class="a11y-menu-header">Accessibility</div>
+            <label class="a11y-toggle">
+                <span>Large Text</span>
+                <input type="checkbox" id="a11y-large-text-toggle">
+                <span class="a11y-slider"></span>
+            </label>
+        </div>
+        <button class="a11y-fab" id="a11y-fab" aria-label="Accessibility Options">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <circle cx="12" cy="4" r="2.5" fill="currentColor" stroke="none"></circle>
+                <path d="M12 9v6"></path>
+                <path d="M4 9h16"></path>
+                <path d="M12 15l-3.5 7"></path>
+                <path d="M12 15l3.5 7"></path>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        /**
+         * =====================================================================
+         * PERU TRIP ITINERARY DATA (JAN 08 – JAN 18, 2027)
+         * Extracted from confirmed flight, Sleepover, and Salkantay Trek bookings.
+         *
+         * Slot states for the calendar matrix:
+         *   'planned' | 'transit' | 'lodging' | 'checkout' | 'gap'
+         * Event kinds:
+         *   'transit' | 'checkin' | 'checkout' | 'activity' | 'food' | 'gap'
+         * =====================================================================
+         */
+        const TRIP_DAYS = [
+            {
+                id: 'jan-08',
+                dayNum: '01',
+                isoDate: '2027-01-08',
+                shortDate: 'Jan 08',
+                weekday: 'Fri',
+                city: 'YUL -> LIM',
+                headline: 'Travel to Montreal (YUL) & Nonstop Overnight Flight to Lima (AC88)',
+                lodging: {
+                    type: 'staying',
+                    text: 'OVERNIGHT IN-FLIGHT (AC88) -> SLEEPOVER LIM',
+                    nightBooked: true
+                },
+                slots: { am: 'open', pm: 'transit', eve: 'transit', night: 'lodging' },
+                hasCheckTransition: false,
+                events: [
+                    {
+                        time: 'DAYTIME',
+                        endTime: '15:45',
+                        kind: 'open',
+                        tag: 'GROUND TRANSIT TO YUL',
+                        code: 'OTTAWA -> MONTREAL',
+                        title: 'Head to Montreal-Trudeau Intl (YUL)',
+                        location: 'Ottawa -> Montreal (YUL)',
+                        notes: 'No VIA Rail/bus ticket found in Gmail — confirm drive/ride/parking to reach YUL by ~15:45–16:00. Pre-trip check: reply "Everything is correct" + send passport photo to Machu Picchu Team.'
+                    },
+                    {
+                        time: '16:00',
+                        endTime: '17:55',
+                        kind: 'transit',
+                        tag: 'AIRPORT CHECK-IN · YUL',
+                        code: 'BAG DROP CUTOFF 17:55',
+                        title: 'Air Canada Check-In & Bag Drop at Montreal (YUL)',
+                        location: 'Pierre E. Trudeau Intl (YUL) · International Departures',
+                        notes: '1st checked bag FREE (23 kg / 50 lb, 158 cm) + 1 standard carry-on + 1 personal item. Check-in closes strictly 60 min prior (17:55); gate deadline 18:10.'
+                    },
+                    {
+                        time: '18:55',
+                        endTime: '03:15 +1',
+                        kind: 'transit',
+                        tag: 'FLIGHT · AC88',
+                        code: 'SEAT 23C · BOEING 787-8',
+                        title: 'Air Canada AC88: Montreal (YUL) -> Lima (LIM)',
+                        location: 'Nonstop · Duration 08h 20m · Economy Standard',
+                        notes: 'If AC88 is delayed prior to takeoff, email reservations.lim@airport-sleepover.com so Sleepover Lima holds your pod past the 1-hour (04:45 AM) no-show cutoff!'
+                    }
+                ]
+            },
+            {
+                id: 'jan-09',
+                dayNum: '02',
+                isoDate: '2027-01-09',
+                shortDate: 'Jan 09',
+                weekday: 'Sat',
+                city: 'LIM -> CUZ',
+                headline: 'Sleepover LIM, Fly to Cusco (H2 5007), Airport Taxi & Hotel Hacienda Check-In',
+                lodging: {
+                    type: 'checkin',
+                    text: 'IN 12:00 · HOTEL HACIENDA CUSCO (QUEEN · NIGHT 1/3)',
+                    nightBooked: true
+                },
+                slots: { am: 'transit', pm: 'planned', eve: 'open', night: 'lodging' },
+                hasCheckTransition: true,
+                events: [
+                    {
+                        time: '03:15',
+                        endTime: '03:45',
+                        kind: 'transit',
+                        tag: 'ARRIVAL · LIM',
+                        code: 'SELF-TRANSFER',
+                        title: 'Land at Lima (LIM), Clear Immigration & Claim Checked Bag',
+                        location: 'Jorge Chávez Intl (LIM) -> Intl. Terminal Landside',
+                        notes: 'Make sure Peru Migrations stamps your physical passport (or verifies TAM entry) — required for the 18% VAT hotel tax exemption in Cusco!'
+                    },
+                    {
+                        time: '03:45',
+                        endTime: '08:00*',
+                        kind: 'warn',
+                        tag: 'SLEEPOVER POD · LEAVE BY 08:00!',
+                        code: '1 LIM FLEXISUITE · PAID',
+                        title: 'Sleepover™ Lima Lounge (Booked 03:45–09:45 · Landside)',
+                        location: 'Lima (LIM) Intl. Terminal Landside (+51 947135136)',
+                        notes: '⚠ TWO WATCH-OUTS: 1) Pod is held only 1 hour (until 04:45 AM) unless notified of flight delay. 2) Booking runs until 09:45, but H2 5007 departs at 10:05 — check out by ~08:00 AM to drop your 23 kg checked bag at SKY and clear domestic security!'
+                    },
+                    {
+                        time: '10:05',
+                        endTime: '11:30',
+                        kind: 'transit',
+                        tag: 'FLIGHT · H2 5007',
+                        code: 'SEAT 05F · 23KG BAG PAID',
+                        title: 'SKY Airline Peru H2 5007: Lima (LIM) -> Cusco (CUZ)',
+                        location: 'Airbus A320neo · Nonstop (1h 25m) · Salida Rápida Seat',
+                        notes: 'Verified in SKY e-ticket EMD: 1× 23 kg checked bag + 1× 10 kg carry-on + 1 personal item ARE included & paid!'
+                    },
+                    {
+                        time: '11:30',
+                        endTime: '12:00',
+                        kind: 'transit',
+                        tag: 'AIRPORT TAXI · BOOKED',
+                        code: 'MEET & GREET · PAID',
+                        title: 'Booking.com Taxi: Cusco Airport (CUZ) -> Hotel Hacienda Cusco',
+                        location: 'CUZ Arrivals Hall -> Calle Nueva Alta 643, Cusco',
+                        notes: 'Tracked to flight H2 5007 (45-min free wait after landing). Driver waits in arrivals hall holding a "Xavier Garcia" sign; SMS with driver info arrives 2h prior.'
+                    },
+                    {
+                        time: '12:00',
+                        endTime: '',
+                        kind: 'checkin',
+                        tag: 'HOTEL CHECK-IN · 3 NIGHTS',
+                        code: 'QUEEN ROOM · US$211.14 AUTO-CHARGE',
+                        title: 'Check In: Hotel Hacienda Cusco Centro Histórico (Stay #1)',
+                        location: 'Calle Nueva Alta 643, Cusco City Centre (+51 974 791 949)',
+                        notes: 'Present original passport + Peru entry stamp to waive 18% IGV tax. Buffet breakfast (05:30–09:00), Wi-Fi, 24h desk & free luggage storage included. (Free cancel until Jan 5 23:59.)'
+                    },
+                    {
+                        time: 'AFTERNOON',
+                        endTime: 'EVENING',
+                        kind: 'open',
+                        tag: 'OPEN ACCLIMATIZATION',
+                        code: '3,400M ALTITUDE',
+                        title: 'Light Afternoon Walk & Dinner Around Plaza de Armas',
+                        location: 'Cusco Centro Histórico',
+                        notes: 'Rest, hydrate, and take Day 1 at altitude easy.'
+                    }
+                ]
+            },
+            {
+                id: 'jan-10',
+                dayNum: '03',
+                isoDate: '2027-01-10',
+                shortDate: 'Jan 10',
+                weekday: 'Sun',
+                city: 'CUSCO',
+                headline: 'Full Open Acclimatization Day in Cusco / Sacred Valley',
+                lodging: {
+                    type: 'staying',
+                    text: 'STAYING · HOTEL HACIENDA CUSCO (NIGHT 2/3)',
+                    nightBooked: true
+                },
+                slots: { am: 'open', pm: 'open', eve: 'open', night: 'lodging' },
+                hasCheckTransition: false,
+                events: [
+                    {
+                        time: '05:30',
+                        endTime: '09:00',
+                        kind: 'food',
+                        tag: 'HOTEL BREAKFAST',
+                        code: 'INCLUDED',
+                        title: 'Buffet Breakfast at Hotel Hacienda Cusco',
+                        location: 'Calle Nueva Alta 643',
+                        notes: 'Included with stay.'
+                    },
+                    {
+                        time: '09:30',
+                        endTime: 'EVENING',
+                        kind: 'open',
+                        tag: 'OPEN SIGHTSEEING DAY',
+                        code: 'NO TOURS BOOKED',
+                        title: 'Open Cusco / Sacred Valley Day',
+                        location: 'Cusco (Sacsayhuamán, San Blas, San Pedro Market, or Pisac)',
+                        notes: 'Full free day to explore and adjust to altitude before Tuesday’s trek. Withdraw Peruvian soles (S/) cash for trail water, S/ 20 Humantay Lake entry, and tips.'
+                    }
+                ]
+            },
+            {
+                id: 'jan-11',
+                dayNum: '04',
+                isoDate: '2027-01-11',
+                shortDate: 'Jan 11',
+                weekday: 'Mon',
+                city: 'CUSCO · BRIEFING',
+                headline: 'Open Cusco Daytime + Mandatory 19:00 Salkantay Trek Briefing',
+                lodging: {
+                    type: 'staying',
+                    text: 'STAYING · HOTEL HACIENDA CUSCO (NIGHT 3/3)',
+                    nightBooked: true
+                },
+                slots: { am: 'open', pm: 'open', eve: 'planned', night: 'lodging' },
+                hasCheckTransition: false,
+                events: [
+                    {
+                        time: '05:30',
+                        endTime: '09:00',
+                        kind: 'food',
+                        tag: 'HOTEL BREAKFAST',
+                        code: 'INCLUDED',
+                        title: 'Buffet Breakfast at Hotel Hacienda Cusco',
+                        location: 'Calle Nueva Alta 643',
+                        notes: 'Included with stay.'
+                    },
+                    {
+                        time: 'DAYTIME',
+                        endTime: '18:30',
+                        kind: 'open',
+                        tag: 'OPEN DAY & TREK PREP',
+                        code: 'CUSCO',
+                        title: 'Free Daytime in Cusco & Gear Check',
+                        location: 'Cusco Centro Histórico',
+                        notes: 'Pick up snacks/electrolytes and organize clothes for the 7 kg trek duffel.'
+                    },
+                    {
+                        time: '19:00',
+                        endTime: '20:00',
+                        kind: 'warn',
+                        tag: 'MANDATORY BRIEFING & US$220 BALANCE',
+                        code: 'MACHU PICCHU TEAM',
+                        title: 'Salkantay Pre-Trek Briefing, Duffel Pickup & Balance Payment',
+                        location: 'Portal Nuevo 270, Plaza Regocijo (1 block from Main Square · ~8 min walk)',
+                        notes: '1) Meet guide & collect your 7 kg trek duffel bag. 2) Confirm Fri Jan 15 return train clock time & Consettur bus tickets. 3) Pay remaining US$220.00 trek balance (paying cash USD/soles here has 0% fee vs. US$228.78 online card link!). 4) Pack duffel tonight & tell Hotel Hacienda desk about 04:30 AM checkout + storing main suitcase until Jan 15.'
+                    }
+                ]
+            },
+            {
+                id: 'jan-12',
+                dayNum: '05',
+                isoDate: '2027-01-12',
+                shortDate: 'Jan 12',
+                weekday: 'Tue',
+                city: 'SALKANTAY D1',
+                headline: '04:30 AM Pickup, Bag Storage, Soraypampa & Humantay Lake -> Sky Star Domes',
+                lodging: {
+                    type: 'checkin',
+                    text: 'TREK NIGHT 1/3 · SKY STAR DOMES (SORAYPAMPA)',
+                    nightBooked: true
+                },
+                slots: { am: 'transit', pm: 'planned', eve: 'planned', night: 'lodging' },
+                hasCheckTransition: true,
+                events: [
+                    {
+                        time: '04:15',
+                        endTime: '04:30',
+                        kind: 'checkout',
+                        tag: 'HOTEL CHECK-OUT & BAG STORAGE',
+                        code: 'FREE LUGGAGE STORAGE',
+                        title: 'Check Out of Hotel Hacienda Cusco & Store Main Suitcase',
+                        location: 'Calle Nueva Alta 643 (24h Front Desk)',
+                        notes: 'Leave main suitcase in Hotel Hacienda’s free storage until your Fri Jan 15 return stay (note: hotel breakfast starts 05:30, but Day 1 trek breakfast is included!).'
+                    },
+                    {
+                        time: '04:30',
+                        endTime: '05:00',
+                        kind: 'transit',
+                        tag: 'TREK PICKUP · CONFIRMED',
+                        code: '7KG DUFFEL + GEAR',
+                        title: 'Machu Picchu Team Pickup -> Soraypampa Trailhead',
+                        location: 'Pickup at Hotel Hacienda Cusco Centro Histórico',
+                        notes: 'Rentals included: 1× Sleeping Bag + Liner & 1× Pair of Trekking Poles. Non-pork dietary preference on file. Bring physical passport + S/ 20 cash for Humantay Lake!'
+                    },
+                    {
+                        time: 'FULL DAY',
+                        endTime: 'OVERNIGHT',
+                        kind: 'activity',
+                        tag: 'SALKANTAY TREK · DAY 1/4',
+                        code: 'BRING S/ 20 CASH',
+                        title: 'Trek to Soraypampa & Humantay Lake -> Overnight at Sky Star Domes',
+                        location: 'Soraypampa / Humantay Lake -> Sky Star Domes',
+                        notes: 'Breakfast, lunch, tea time & dinner included. Humantay Lake entry (S/ 20 cash) & trail water are out-of-pocket. Limited cell/internet signal at Sky Star Domes.'
+                    }
+                ]
+            },
+            {
+                id: 'jan-13',
+                dayNum: '06',
+                isoDate: '2027-01-13',
+                shortDate: 'Jan 13',
+                weekday: 'Wed',
+                city: 'SALKANTAY D2',
+                headline: 'Salkantay Pass Crossing & Trail Descent -> Sky Star Domes',
+                lodging: {
+                    type: 'staying',
+                    text: 'TREK NIGHT 2/3 · SKY STAR DOMES (INCLUDED)',
+                    nightBooked: true
+                },
+                slots: { am: 'planned', pm: 'planned', eve: 'planned', night: 'lodging' },
+                hasCheckTransition: false,
+                events: [
+                    {
+                        time: 'FULL DAY',
+                        endTime: 'OVERNIGHT',
+                        kind: 'activity',
+                        tag: 'SALKANTAY TREK · DAY 2/4',
+                        code: 'ALL MEALS INCLUDED',
+                        title: 'Salkantay Pass Trekking -> Night 2 at Sky Star Domes',
+                        location: 'Salkantay Pass -> Cloud Forest Camp',
+                        notes: 'Breakfast, lunch, tea time & dinner included (non-pork). Optional hot showers at camp ~S/ 10 cash. Cell signal returns tomorrow from Lucmabamba onward.'
+                    }
+                ]
+            },
+            {
+                id: 'jan-14',
+                dayNum: '07',
+                isoDate: '2027-01-14',
+                shortDate: 'Jan 14',
+                weekday: 'Thu',
+                city: 'SALKANTAY D3',
+                headline: 'Lucmabamba Coffee Farm, Llactapata Ruins -> Aguas Calientes Hotel',
+                lodging: {
+                    type: 'staying',
+                    text: 'TREK NIGHT 3/3 · AGUAS CALIENTES HOTEL (INCLUDED)',
+                    nightBooked: true
+                },
+                slots: { am: 'planned', pm: 'planned', eve: 'planned', night: 'lodging' },
+                hasCheckTransition: false,
+                events: [
+                    {
+                        time: 'FULL DAY',
+                        endTime: 'OVERNIGHT',
+                        kind: 'activity',
+                        tag: 'SALKANTAY TREK · DAY 3/4',
+                        code: 'COFFEE TOUR + LLACTAPATA',
+                        title: 'Lucmabamba Coffee Farm Tasting & Hike via Llactapata -> Aguas Calientes',
+                        location: 'Lucmabamba -> Llactapata -> Aguas Calientes',
+                        notes: 'Breakfast, lunch & dinner included. Overnight in Aguas Calientes hotel ahead of tomorrow’s 06:00 AM Machu Picchu + Huayna Picchu entry!'
+                    }
+                ]
+            },
+            {
+                id: 'jan-15',
+                dayNum: '08',
+                isoDate: '2027-01-15',
+                shortDate: 'Jan 15',
+                weekday: 'Fri',
+                city: 'MP -> CUSCO',
+                headline: '06:00 AM Machu Picchu + Huayna Picchu (Circuit 3-A), Train/Van & Hotel Check-In',
+                lodging: {
+                    type: 'checkin',
+                    text: 'IN EVENING · HOTEL HACIENDA CUSCO (NIGHT 1/3 · PAID)',
+                    nightBooked: true
+                },
+                slots: { am: 'planned', pm: 'transit', eve: 'planned', night: 'lodging' },
+                hasCheckTransition: true,
+                events: [
+                    {
+                        time: '06:00',
+                        endTime: '11:30',
+                        kind: 'activity',
+                        tag: 'MACHU PICCHU + WAYNAPICCHU · 3-A',
+                        code: 'GATE 06:00–06:30 · CUTOFF 08:00',
+                        title: 'Machu Picchu (Puerta Baja) & Huayna Picchu Mountain Hike (Circuit 3-A)',
+                        location: 'Machu Picchu Citadel · Circuito 3 Realeza — Ruta 3-A Waynapicchu',
+                        notes: 'Official ticket issued! Enter Puerta Baja 06:00–06:30 AM; enter Waynapicchu checkpoint before 08:00 AM. Bring ORIGINAL PASSPORT (no restrooms or re-entry inside monument; Day 4 lunch/dinner & bus out-of-pocket).'
+                    },
+                    {
+                        time: 'AFTERNOON',
+                        endTime: '~18:30–19:00',
+                        kind: 'transit',
+                        tag: 'TRAIN + VAN TO CUSCO',
+                        code: 'BACK IN CUSCO ~18:30–19:00',
+                        title: 'Tourist Train (Aguas Calientes -> Ollantaytambo) + Van to Cusco',
+                        location: 'Drops off at Machu Picchu Team Office: Portal Nuevo 270, Plaza Regocijo',
+                        notes: 'Per Machu Picchu Team’s 4-day itinerary, you’re back in Cusco around 6:30–7:00 PM. Van drops off at the Plaza Regocijo office (where stored bags are kept), ~8–10 min walk to Hotel Hacienda Cusco (Calle Nueva Alta 643).'
+                    },
+                    {
+                        time: '~19:15',
+                        endTime: '24H DESK',
+                        kind: 'checkin',
+                        tag: 'HOTEL CHECK-IN · 3 NIGHTS',
+                        code: 'STANDARD DOUBLE · PAID US$256.39',
+                        title: 'Check In: Hotel Hacienda Cusco Centro Histórico (Stay #2)',
+                        location: 'Calle Nueva Alta 643, Cusco City Centre (+51 974 791 949)',
+                        notes: 'Paid in full (non-refundable). Arriving ~7 PM is well within the 12:00–00:00 check-in window — reclaim stored suitcase & present passport + Peru entry stamp.'
+                    }
+                ]
+            },
+            {
+                id: 'jan-16',
+                dayNum: '09',
+                isoDate: '2027-01-16',
+                shortDate: 'Jan 16',
+                weekday: 'Sat',
+                city: 'CUSCO',
+                headline: 'Post-Trek Recovery & Open Sightseeing Day in Cusco',
+                lodging: {
+                    type: 'staying',
+                    text: 'STAYING · HOTEL HACIENDA CUSCO (NIGHT 2/3 · PAID)',
+                    nightBooked: true
+                },
+                slots: { am: 'open', pm: 'open', eve: 'open', night: 'lodging' },
+                hasCheckTransition: false,
+                events: [
+                    {
+                        time: '05:30',
+                        endTime: '09:00',
+                        kind: 'food',
+                        tag: 'HOTEL BREAKFAST',
+                        code: 'INCLUDED',
+                        title: 'Buffet Breakfast at Hotel Hacienda Cusco',
+                        location: 'Calle Nueva Alta 643',
+                        notes: 'Included with stay.'
+                    },
+                    {
+                        time: '09:30',
+                        endTime: 'EVENING',
+                        kind: 'open',
+                        tag: 'OPEN RECOVERY DAY',
+                        code: 'NO TOURS BOOKED',
+                        title: 'Free Post-Trek Day in Cusco',
+                        location: 'Cusco Centro Histórico / San Blas',
+                        notes: 'Completely open recovery day after hiking Salkantay & Huayna Picchu (massage, cafes, museums, souvenir shopping).'
+                    }
+                ]
+            },
+            {
+                id: 'jan-17',
+                dayNum: '10',
+                isoDate: '2027-01-17',
+                shortDate: 'Jan 17',
+                weekday: 'Sun',
+                city: 'CUSCO',
+                headline: 'Final Full Day in Cusco + Prep for 03:15 AM Taxi & Tight Lima Connection',
+                lodging: {
+                    type: 'staying',
+                    text: 'STAYING · HOTEL HACIENDA CUSCO (NIGHT 3/3 · OUT 03:15 AM)',
+                    nightBooked: true
+                },
+                slots: { am: 'open', pm: 'open', eve: 'planned', night: 'lodging' },
+                hasCheckTransition: false,
+                events: [
+                    {
+                        time: '05:30',
+                        endTime: '09:00',
+                        kind: 'food',
+                        tag: 'HOTEL BREAKFAST',
+                        code: 'INCLUDED',
+                        title: 'Buffet Breakfast at Hotel Hacienda Cusco',
+                        location: 'Calle Nueva Alta 643',
+                        notes: 'Last hotel breakfast (tomorrow’s pickup is at 03:15 AM).'
+                    },
+                    {
+                        time: '08:00',
+                        endTime: '',
+                        kind: 'warn',
+                        tag: 'ONLINE CHECK-IN · AC89',
+                        code: '24H BEFORE FLIGHT',
+                        title: 'Check In Online for Air Canada AC89 (LIM -> YUL) & Get Boarding Pass!',
+                        location: 'Air Canada App / Web (Opens 08:00 AM Sunday)',
+                        notes: 'CRITICAL for tomorrow’s 85-minute self-transfer in Lima — having your AC89 boarding pass 24h early is essential.'
+                    },
+                    {
+                        time: '10:00',
+                        endTime: '20:00',
+                        kind: 'open',
+                        tag: 'OPEN FINAL DAY',
+                        code: 'CUSCO',
+                        title: 'Open Final Sightseeing & Farewell Dinner in Cusco',
+                        location: 'Cusco',
+                        notes: 'Early night recommended before 03:15 AM airport taxi pickup. Notify Hotel Hacienda 24h front desk tonight about your 03:15 AM express check-out!'
+                    }
+                ]
+            },
+            {
+                id: 'jan-18',
+                dayNum: '11',
+                isoDate: '2027-01-18',
+                shortDate: 'Jan 18',
+                weekday: 'Mon',
+                city: 'CUZ -> LIM -> YUL',
+                headline: '03:15 Taxi, 05:00 LATAM (CUZ->LIM), 85m Self-Transfer Crunch & 08:00 AC89 Home',
+                lodging: {
+                    type: 'conflict',
+                    text: '⚠ 85M SEPARATE-TICKET SELF-TRANSFER AT LIMA (06:35 -> 08:00)!',
+                    nightBooked: null
+                },
+                slots: { am: 'gap', pm: 'transit', eve: 'planned', night: 'checkout' },
+                hasCheckTransition: true,
+                events: [
+                    {
+                        time: '03:15',
+                        endTime: '03:35',
+                        kind: 'transit',
+                        tag: 'AIRPORT TAXI · BOOKED',
+                        code: 'EXPRESS CHECK-OUT · PAID',
+                        title: 'Booking.com Taxi: Hotel Hacienda Cusco -> Cusco Airport (CUZ)',
+                        location: 'Calle Nueva Alta 643 -> Alejandro Velasco Astete (CUZ)',
+                        notes: 'Check out at 24h front desk and meet driver at 03:15 AM (provider SMS sent ~01:15 AM).'
+                    },
+                    {
+                        time: '05:00',
+                        endTime: '06:35',
+                        kind: 'transit',
+                        tag: 'FLIGHT · LA 2167',
+                        code: 'SEAT 11F · 23KG BAG PAID',
+                        title: 'LATAM Peru LA 2167: Cusco (CUZ) -> Lima (LIM)',
+                        location: 'Nonstop (1h 35m) · Economy Light + Paid 23 kg Bag & 12 kg Carry-On',
+                        notes: 'Lands Lima at 06:35 AM — see critical connection warning right below before checking a bag!'
+                    },
+                    {
+                        time: '06:35',
+                        endTime: '07:00!',
+                        kind: 'gap',
+                        tag: 'CRITICAL · 25-MIN BAG-DROP CRUNCH IN LIMA!',
+                        code: 'SEPARATE TICKETS',
+                        title: 'Only 85 Mins Between LA 2167 Landing (06:35) & AC89 Takeoff (08:00) — Bag Cutoff Is 07:00!',
+                        location: 'Jorge Chávez Intl (LIM) · Domestic Arrival -> Air Canada Intl Check-In',
+                        notes: 'Air Canada’s e-ticket closes international bag drop strictly 60 min before departure (07:00 AM) and gate at 07:15 AM! If you check a 23 kg bag on LA 2167, you only have 25 minutes from wheels-down (06:35) to deplane, wait at Lima baggage claim, and reach Air Canada’s counter before 07:00 AM — and any Cusco weather delay risks missing AC89 with no protection. Strong fix: either move LA 2167 to Sun Jan 17 evening, OR travel carry-on only (≤12 kg) with mobile AC89 boarding pass!'
+                    },
+                    {
+                        time: '08:00',
+                        endTime: '16:10',
+                        kind: 'transit',
+                        tag: 'FLIGHT HOME · AC89',
+                        code: 'SEAT 24D · BOEING 787-8',
+                        title: 'Air Canada AC89: Lima (LIM) -> Montreal (YUL)',
+                        location: 'Nonstop · Duration 08h 10m · Economy Standard',
+                        notes: '1st checked bag FREE (23 kg, if dropped before 07:00 AM cutoff). Lands in Montreal at 16:10!'
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           RENDERING & INTERACTIVITY
+           ===================================================================== */
+        const metricsEl = document.getElementById('itin-metrics');
+        const calendarEl = document.getElementById('calendar-matrix');
+        const daysListEl = document.getElementById('days-list');
+        const visibleCountLabel = document.getElementById('visible-count-label');
+
+        const filterBtns = document.querySelectorAll('.filter-pill');
+        const expandAllBtn = document.getElementById('expand-all-btn');
+        const collapseAllBtn = document.getElementById('collapse-all-btn');
+
+        let activeFilter = 'all';
+
+        function getDayGapCount(day) {
+            return day.events.filter(ev => ev.kind === 'gap').length;
+        }
+
+        function getDayWarnCount(day) {
+            return day.events.filter(ev => ev.kind === 'warn').length;
+        }
+
+        function getDayOpenCount(day) {
+            return day.events.filter(ev => ev.kind === 'open').length;
+        }
+
+        function tagColorClass(kind) {
+            switch (kind) {
+                case 'transit': return 'is-solid-blue';
+                case 'checkin':
+                case 'checkout': return 'is-solid-purple';
+                case 'food':
+                case 'open':
+                case 'warn': return 'is-solid-orange';
+                case 'gap': return 'is-solid-red';
+                default: return 'is-solid-accent';
+            }
+        }
+
+        function slotLabel(slotKey, state) {
+            const prefix = slotKey.toUpperCase();
+            if (state === 'gap') return `<span>${prefix}</span><span>!</span>`;
+            if (state === 'open') return `<span>${prefix}</span><span>OPEN</span>`;
+            if (slotKey === 'night') {
+                if (state === 'lodging') return `<span>HOTEL</span><span>OK</span>`;
+                if (state === 'checkout') return `<span>HOME</span><span>YUL</span>`;
+            }
+            if (state === 'transit') return `<span>${prefix}</span><span>FLY</span>`;
+            return `<span>${prefix}</span><span>OK</span>`;
+        }
+
+        function renderMetrics() {
+            const totalDays = TRIP_DAYS.length;
+            const nightsRequired = TRIP_DAYS.filter(d => d.lodging.nightBooked !== null);
+            const nightsBooked = nightsRequired.filter(d => d.lodging.nightBooked === true).length;
+            const totalGapItems = TRIP_DAYS.reduce((sum, d) => sum + getDayGapCount(d), 0);
+            const daysWithGaps = TRIP_DAYS.filter(d => getDayGapCount(d) > 0).length;
+            const totalWarnItems = TRIP_DAYS.reduce((sum, d) => sum + getDayWarnCount(d), 0);
+            const totalRiskItems = totalGapItems + totalWarnItems;
+            const totalOpenDays = TRIP_DAYS.filter(d => getDayOpenCount(d) > 0 && getDayGapCount(d) === 0).length;
+            const missingCount = nightsRequired.length - nightsBooked;
+            const plannedItems = TRIP_DAYS.reduce(
+                (sum, d) => sum + d.events.filter(e => e.kind !== 'gap' && e.kind !== 'open').length,
+                0
+            );
+
+            metricsEl.innerHTML = `
+                <div class="metric-cell">
+                    <div class="metric-label"><span>PERU TRIP</span><span>2027</span></div>
+                    <div class="metric-value">${totalDays} DAYS</div>
+                    <div class="metric-sub">${totalOpenDays} DAYS W/ OPEN FREE TIME</div>
+                </div>
+                <button type="button" class="metric-cell is-interactive is-ok" data-jump-filter="lodging">
+                    <div class="metric-label"><span>NIGHTS BOOKED</span><span>FILTER ↗</span></div>
+                    <div class="metric-value">${nightsBooked}/${nightsRequired.length}</div>
+                    <div class="metric-sub">ALL 10 NIGHTS CONFIRMED</div>
+                </button>
+                <button type="button" class="metric-cell is-interactive ${totalGapItems > 0 ? 'has-alert' : 'has-warn'}" data-jump-filter="gaps">
+                    <div class="metric-label"><span>RISKS &amp; ACTIONS</span><span>INSPECT ↗</span></div>
+                    <div class="metric-value">${totalRiskItems} ALERTS</div>
+                    <div class="metric-sub">JAN 18 85M LAYOVER · US$220 TREK</div>
+                </button>
+                <div class="metric-cell">
+                    <div class="metric-label"><span>GMAIL SYNCED</span><span>VERIFIED</span></div>
+                    <div class="metric-value">${plannedItems}</div>
+                    <div class="metric-sub">4 FLIGHTS · 2 TAXIS · HOTELS · TREK</div>
+                </div>
+            `;
+
+            // Update filter pill counts
+            document.getElementById('filter-all').textContent = `ALL DAYS (${totalDays})`;
+            const actionDays = TRIP_DAYS.filter(d => getDayGapCount(d) > 0 || getDayWarnCount(d) > 0 || getDayOpenCount(d) > 0).length;
+            document.getElementById('filter-gaps').textContent = `RISKS & OPEN (${actionDays})`;
+            const checkDays = TRIP_DAYS.filter(d => d.hasCheckTransition || d.lodging.type === 'missing' || d.lodging.type === 'conflict').length;
+            document.getElementById('filter-lodging').textContent = `CHECK-IN / OUT (${checkDays})`;
+
+            metricsEl.querySelectorAll('[data-jump-filter]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetFilter = btn.getAttribute('data-jump-filter');
+                    applyFilter(targetFilter, true);
+                    document.querySelector('.itin-controls').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        }
+
+        function renderCalendar() {
+            calendarEl.innerHTML = TRIP_DAYS.map(day => {
+                const gaps = getDayGapCount(day);
+                const warns = getDayWarnCount(day);
+                const opens = getDayOpenCount(day);
+                const hasGap = gaps > 0;
+                const hasOpen = !hasGap && (opens > 0 || warns > 0);
+                return `
+                    <button type="button" class="cal-day ${hasGap ? 'has-gap' : (hasOpen ? 'has-open' : '')}" data-day-target="${day.id}" aria-label="Jump to ${day.weekday} ${day.shortDate}">
+                        <div class="cal-day-top">
+                            <span class="cal-dow">${day.weekday}</span>
+                            ${hasGap
+                                ? `<span class="cal-gap-dot">! RISK</span>`
+                                : (warns > 0 ? `<span class="cal-open-dot">! NOTE</span>` : (hasOpen ? `<span class="cal-open-dot">OPEN</span>` : `<span class="cal-ok-dot" title="Complete"></span>`))
+                            }
+                        </div>
+                        <div class="cal-date-num">${day.shortDate.replace('Jan ', '')}</div>
+                        <div class="cal-city">${day.city}</div>
+                        <div class="cal-slots">
+                            <div class="cal-slot is-${day.slots.am}">${slotLabel('am', day.slots.am)}</div>
+                            <div class="cal-slot is-${day.slots.pm}">${slotLabel('pm', day.slots.pm)}</div>
+                            <div class="cal-slot is-${day.slots.eve}">${slotLabel('eve', day.slots.eve)}</div>
+                            <div class="cal-slot is-${day.slots.night}">${slotLabel('night', day.slots.night)}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            calendarEl.querySelectorAll('.cal-day').forEach(tile => {
+                tile.addEventListener('click', () => {
+                    const id = tile.getAttribute('data-day-target');
+                    if (activeFilter !== 'all') {
+                        applyFilter('all', false);
+                    }
+                    calendarEl.querySelectorAll('.cal-day').forEach(t => t.classList.remove('is-selected'));
+                    tile.classList.add('is-selected');
+
+                    const card = document.getElementById(id);
+                    if (card) {
+                        setDayOpen(card, true);
+                        const y = card.getBoundingClientRect().top + window.scrollY - 122;
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        function renderDays() {
+            const todayIso = new Date().toISOString().slice(0, 10);
+
+            daysListEl.innerHTML = TRIP_DAYS.map((day, idx) => {
+                const gaps = getDayGapCount(day);
+                const warns = getDayWarnCount(day);
+                const opens = getDayOpenCount(day);
+                const hasGap = gaps > 0;
+                const hasWarn = !hasGap && warns > 0;
+                const hasOpen = !hasGap && !hasWarn && opens > 0;
+                const isToday = day.isoDate === todayIso;
+                // Open Day 2 (arrival + Sleepover + taxi + Cusco check-in), Day 4 (briefing + balance), and Day 11 (critical 85m Lima self-transfer) by default
+                const defaultOpen = isToday || day.id === 'jan-09' || day.id === 'jan-11' || day.id === 'jan-18';
+
+                const eventsHtml = day.events.map(ev => `
+                    <div class="timeline-item" data-kind="${ev.kind}">
+                        <div class="tl-time">
+                            <span>${ev.time}</span>
+                            ${ev.endTime ? `<span class="tl-time-end">${ev.endTime}</span>` : ''}
+                        </div>
+                        <div class="tl-rail" aria-hidden="true">
+                            <span class="tl-node"></span>
+                        </div>
+                        <div class="tl-card">
+                            <div class="tl-card-top">
+                                <div class="tl-tags">
+                                    <span class="tag ${tagColorClass(ev.kind)}">${ev.tag}</span>
+                                </div>
+                                ${ev.code ? `<span class="tl-meta-code">${ev.code}</span>` : ''}
+                            </div>
+                            <h3 class="tl-title">${ev.title}</h3>
+                            ${ev.location ? `<div class="tl-location">📍 ${ev.location}</div>` : ''}
+                            ${ev.notes ? `<p class="tl-notes">${ev.notes}</p>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+
+                return `
+                    <article
+                        class="day-card ${hasGap ? 'has-gap' : ((hasWarn || hasOpen) ? 'has-open' : '')} ${defaultOpen ? 'is-open' : ''}"
+                        id="${day.id}"
+                        data-has-gap="${hasGap || hasWarn || hasOpen}"
+                        data-has-lodging="${day.hasCheckTransition || day.lodging.type === 'missing' || day.lodging.type === 'conflict'}"
+                    >
+                        <button type="button" class="day-header" aria-expanded="${defaultOpen}">
+                            <div class="day-identity">
+                                <span class="day-num">${day.dayNum}</span>
+                                <div class="day-title-group">
+                                    <div class="day-date-row">
+                                        <span class="day-date">${day.shortDate}</span>
+                                        <span class="day-weekday">${day.weekday} · ${day.city}</span>
+                                        ${isToday ? `<span class="tag is-solid-accent">TODAY</span>` : ''}
+                                    </div>
+                                    <div class="day-summary-label">${day.headline}</div>
+                                </div>
+                            </div>
+
+                            <div class="day-meta">
+                                <span class="lodging-chip is-${day.lodging.type}">${day.lodging.text}</span>
+                                <div class="day-mini-bar" title="Morning / Afternoon / Evening coverage">
+                                    <span class="mini-seg is-${day.slots.am}"></span>
+                                    <span class="mini-seg is-${day.slots.pm}"></span>
+                                    <span class="mini-seg is-${day.slots.eve}"></span>
+                                </div>
+                            </div>
+
+                            <div class="day-right">
+                                <span class="day-status-pill ${hasGap ? 'is-gap' : (hasWarn ? 'is-open-day' : (hasOpen ? 'is-open-day' : 'is-ok'))}">
+                                    ${hasGap ? `⚠ 85M LAYOVER RISK` : (hasWarn ? `! WATCH-OUT` : (hasOpen ? `OPEN FREE TIME` : `✓ LOCKED`))}
+                                </span>
+                                <span class="day-toggle-icon" aria-hidden="true">${defaultOpen ? '−' : '+'}</span>
+                            </div>
+                        </button>
+
+                        <div class="day-body">
+                            <div class="timeline">
+                                ${eventsHtml}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            daysListEl.querySelectorAll('.day-card').forEach(card => {
+                const headerBtn = card.querySelector('.day-header');
+                headerBtn.addEventListener('click', () => {
+                    const willOpen = !card.classList.contains('is-open');
+                    setDayOpen(card, willOpen);
+                });
+            });
+        }
+
+        function setDayOpen(card, open) {
+            card.classList.toggle('is-open', open);
+            const btn = card.querySelector('.day-header');
+            const icon = card.querySelector('.day-toggle-icon');
+            if (btn) btn.setAttribute('aria-expanded', String(open));
+            if (icon) icon.textContent = open ? '−' : '+';
+        }
+
+        function applyFilter(filter, autoExpandMatches) {
+            activeFilter = filter;
+            filterBtns.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-filter') === filter));
+
+            let shown = 0;
+            daysListEl.querySelectorAll('.day-card').forEach(card => {
+                let match = true;
+                if (filter === 'gaps') match = card.getAttribute('data-has-gap') === 'true';
+                if (filter === 'lodging') match = card.getAttribute('data-has-lodging') === 'true';
+
+                card.classList.toggle('is-hidden', !match);
+                if (match) {
+                    shown++;
+                    if (autoExpandMatches && filter !== 'all') {
+                        setDayOpen(card, true);
+                    }
+                }
+            });
+
+            if (filter === 'all') {
+                visibleCountLabel.textContent = `SHOWING ALL ${shown} DAYS`;
+            } else if (filter === 'gaps') {
+                visibleCountLabel.textContent = `FILTERED · ${shown} DAYS WITH PLAN HOLES`;
+            } else {
+                visibleCountLabel.textContent = `FILTERED · ${shown} CHECK-IN / CHECK-OUT DAYS`;
+            }
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const f = btn.getAttribute('data-filter');
+                applyFilter(f, f !== 'all');
+            });
+        });
+
+        expandAllBtn.addEventListener('click', () => {
+            daysListEl.querySelectorAll('.day-card:not(.is-hidden)').forEach(c => setDayOpen(c, true));
+        });
+
+        collapseAllBtn.addEventListener('click', () => {
+            daysListEl.querySelectorAll('.day-card:not(.is-hidden)').forEach(c => setDayOpen(c, false));
+        });
+
+        // Initialize itinerary UI
+        renderMetrics();
+        renderCalendar();
+        renderDays();
+
+        /* =====================================================================
+           DESIGN SYSTEM SHARED BEHAVIORS (CURSOR GRADIENT, THEME, A11Y)
+           ===================================================================== */
+        const heroTitle = document.querySelector('.hero-title');
+        if (heroTitle) {
+            heroTitle.addEventListener('mousemove', (e) => {
+                const rect = heroTitle.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                heroTitle.style.setProperty('--gx', `${x}%`);
+                heroTitle.style.setProperty('--gy', `${y}%`);
+            });
+            heroTitle.addEventListener('mouseleave', () => {
+                heroTitle.style.setProperty('--gx', '0%');
+                heroTitle.style.setProperty('--gy', '0%');
+            });
+        }
+
+        // Accessibility FAB
+        const a11yFab = document.getElementById('a11y-fab');
+        const a11yMenu = document.getElementById('a11y-menu');
+        const a11yLargeTextToggle = document.getElementById('a11y-large-text-toggle');
+
+        a11yFab.addEventListener('click', () => {
+            a11yMenu.classList.toggle('is-open');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!a11yFab.contains(e.target) && !a11yMenu.contains(e.target)) {
+                a11yMenu.classList.remove('is-open');
+            }
+        });
+
+        if (localStorage.getItem('a11y-large-text') === 'true') {
+            document.body.classList.add('a11y-large-text');
+            a11yLargeTextToggle.checked = true;
+        }
+
+        a11yLargeTextToggle.addEventListener('change', (e) => {
+            document.body.classList.toggle('a11y-large-text', e.target.checked);
+            localStorage.setItem('a11y-large-text', String(e.target.checked));
+        });
+
+        // Dark / Light Theme Toggle (shared with portfolio localStorage)
+        const themeToggle = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+
+        function updateLogos(theme) {
+            const logos = document.querySelectorAll('img[src*="xlogo"]');
+            logos.forEach(logo => {
+                if (theme === 'light') {
+                    logo.src = logo.src.replace('xlogo.svg', 'xlogo-light.svg');
+                } else {
+                    logo.src = logo.src.replace('xlogo-light.svg', 'xlogo.svg');
+                }
+            });
+        }
+
+        if (currentTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            updateLogos('light');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.add('theme-transition');
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            if (isLight) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'dark');
+                updateLogos('dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                updateLogos('light');
+            }
+            setTimeout(() => {
+                document.documentElement.classList.remove('theme-transition');
+            }, 400);
+        });
+    </script>
+</body>
+</html>
