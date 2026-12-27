@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="./itinerary.css">
+    <link rel="stylesheet" href="../itinerary/itinerary.css">
 </head>
 <body>
 
@@ -406,23 +406,23 @@
                     },
                     {
                         time: '04:30',
-                        endTime: '05:00',
+                        endTime: '08:30',
                         kind: 'transit',
-                        tag: 'TREK PICKUP · CONFIRMED',
+                        tag: 'TREK PICKUP & TRAILHEAD DRIVE',
                         code: '7KG DUFFEL + GEAR',
-                        title: 'Machu Picchu Team Pickup -> Soraypampa Trailhead',
-                        location: 'Pickup at Hotel Hacienda Cusco Centro Histórico',
+                        title: 'Machu Picchu Team Pickup -> Mollepata -> Challacancha Trailhead',
+                        location: 'Pickup at Hotel Hacienda Cusco -> Mollepata (Breakfast) -> Challacancha',
                         notes: 'Rentals included: 1× Sleeping Bag + Liner & 1× Pair of Trekking Poles. Non-pork dietary preference on file. Bring physical passport + S/ 20 cash for Humantay Lake!'
                     },
                     {
-                        time: 'FULL DAY',
+                        time: '09:00',
                         endTime: 'OVERNIGHT',
                         kind: 'activity',
                         tag: 'SALKANTAY TREK · DAY 1/4',
-                        code: 'BRING S/ 20 CASH',
-                        title: 'Trek to Soraypampa & Humantay Lake -> Overnight at Sky Star Domes',
-                        location: 'Soraypampa / Humantay Lake -> Sky Star Domes',
-                        notes: 'Breakfast, lunch, tea time & dinner included. Humantay Lake entry (S/ 20 cash) & trail water are out-of-pocket. Limited cell/internet signal at Sky Star Domes.'
+                        code: '~10 KM · 5–6H HIKE · 4,200M',
+                        title: 'Hike Challacancha -> Soraypampa & Humantay Lake (4,200m) -> Sky Star Domes',
+                        location: 'Challacancha -> Soraypampa Base -> Humantay Lake -> Sky Star Domes',
+                        notes: 'Hike to Soraypampa camp for lunch, then ascend to turquoise Humantay Lake (4,200m / 13,779 ft; S/ 20 cash entry out-of-pocket) beneath Humantay glacier. Tea time, dinner & Night 1 in geodesic Sky Star Domes (limited cell/Wi-Fi).'
                     }
                 ]
             },
@@ -433,24 +433,34 @@
                 shortDate: 'Jan 13',
                 weekday: 'Wed',
                 city: 'SALKANTAY D2',
-                headline: 'Salkantay Pass Crossing & Trail Descent -> Sky Star Domes',
+                headline: 'Salkantay Pass (4,630m), Huayracmachay & Chaullay -> Lucmabamba Domes',
                 lodging: {
                     type: 'staying',
-                    text: 'TREK NIGHT 2/3 · SKY STAR DOMES (INCLUDED)',
+                    text: 'TREK NIGHT 2/3 · SKY STAR DOMES (LUCMABAMBA)',
                     nightBooked: true
                 },
                 slots: { am: 'planned', pm: 'planned', eve: 'planned', night: 'lodging' },
                 hasCheckTransition: false,
                 events: [
                     {
-                        time: 'FULL DAY',
+                        time: '05:30',
+                        endTime: '13:00',
+                        kind: 'activity',
+                        tag: 'SALKANTAY TREK · DAY 2A (HIGHEST POINT)',
+                        code: '4,630M / 15,190 FT PASS',
+                        title: 'Ascent to Salkantay Pass (4,630m) & Descent to Huayracmachay Lunch',
+                        location: 'Soraypampa -> Salkantay Pass -> Huayracmachay',
+                        notes: 'Toughest & most scenic stretch (~22 km / 8–10h total hiking day). Wake-up coca tea, climb the switchbacks to Salkantay glacier pass (highest point of the trek), then descend to Huayracmachay for hot lunch.'
+                    },
+                    {
+                        time: 'AFTERNOON',
                         endTime: 'OVERNIGHT',
                         kind: 'activity',
-                        tag: 'SALKANTAY TREK · DAY 2/4',
-                        code: 'ALL MEALS INCLUDED',
-                        title: 'Salkantay Pass Trekking -> Night 2 at Sky Star Domes',
-                        location: 'Salkantay Pass -> Cloud Forest Camp',
-                        notes: 'Breakfast, lunch, tea time & dinner included (non-pork). Optional hot showers at camp ~S/ 10 cash. Cell signal returns tomorrow from Lucmabamba onward.'
+                        tag: 'SALKANTAY TREK · DAY 2B',
+                        code: 'CLOUD FOREST -> LUCMABAMBA',
+                        title: 'Cloud Forest Descent to Chaullay + Vehicle Transfer to Lucmabamba Domes',
+                        location: 'Huayracmachay -> Chaullay -> Lucmabamba (Sky Star Domes)',
+                        notes: 'Descend into warm high-jungle terrain at Chaullay, then ride group transport onward to Lucmabamba. Tea time, dinner & Night 2 at Sky Star Domes (cell signal returns around Lucmabamba; optional hot showers ~S/ 10 cash).'
                     }
                 ]
             },
@@ -461,7 +471,7 @@
                 shortDate: 'Jan 14',
                 weekday: 'Thu',
                 city: 'SALKANTAY D3',
-                headline: 'Lucmabamba Coffee Farm, Llactapata Ruins -> Aguas Calientes Hotel',
+                headline: 'Lucmabamba Coffee Farm, Original Inca Trail to Llactapata -> Aguas Calientes',
                 lodging: {
                     type: 'staying',
                     text: 'TREK NIGHT 3/3 · AGUAS CALIENTES HOTEL (INCLUDED)',
@@ -471,14 +481,24 @@
                 hasCheckTransition: false,
                 events: [
                     {
-                        time: 'FULL DAY',
+                        time: 'MORNING',
+                        endTime: 'MIDDAY',
+                        kind: 'activity',
+                        tag: 'SALKANTAY TREK · DAY 3A',
+                        code: 'COFFEE TOUR + LLACTAPATA (2,700M)',
+                        title: 'Organic Coffee Farm Experience & Inca Trail Ascent to Llactapata Ruins',
+                        location: 'Lucmabamba -> Original Inca Trail -> Llactapata Overlook',
+                        notes: 'Harvest/roast/taste fresh local coffee in Lucmabamba, then hike up an original Inca Trail stretch to Llactapata archaeological site — offering a rare panoramic view straight across the valley to Machu Picchu!'
+                    },
+                    {
+                        time: 'AFTERNOON',
                         endTime: 'OVERNIGHT',
                         kind: 'activity',
-                        tag: 'SALKANTAY TREK · DAY 3/4',
-                        code: 'COFFEE TOUR + LLACTAPATA',
-                        title: 'Lucmabamba Coffee Farm Tasting & Hike via Llactapata -> Aguas Calientes',
-                        location: 'Lucmabamba -> Llactapata -> Aguas Calientes',
-                        notes: 'Breakfast, lunch & dinner included. Overnight in Aguas Calientes hotel ahead of tomorrow’s 06:00 AM Machu Picchu + Huayna Picchu entry!'
+                        tag: 'SALKANTAY TREK · DAY 3B',
+                        code: '~24 KM / 8–9H TOTAL DAY',
+                        title: 'Descent to Hidroeléctrica (Lunch) & Trackside Walk to Aguas Calientes',
+                        location: 'Llactapata -> Hidroeléctrica -> Aguas Calientes (2,040m)',
+                        notes: 'Descend to Hidroeléctrica for lunch, then hike the scenic ~3-hour flat riverside railway trail into Aguas Calientes (Machu Picchu Pueblo). Dinner & overnight in a real hotel bed ahead of tomorrow’s 06:00 AM entry!'
                     }
                 ]
             },
