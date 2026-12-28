@@ -1147,6 +1147,23 @@ body.is-grabbing * {
     filter: drop-shadow(0 0 18px rgba(var(--accent-rgb), 0.35));
 }
 
+.footer-mark:has(.footer-logo-3d) {
+    padding: 1.75rem;
+}
+
+.footer-logo-3d {
+    width: min(232px, 100%);
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-logo-3d.is-grab,
+.footer-logo-3d.is-grab * {
+    cursor: grab !important;
+}
+
 .footer-main {
     padding: 4rem;
     display: flex;

@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
     
@@ -237,7 +237,8 @@
         <!-- Footer -->
         <footer id="contact" class="site-footer">
             <div class="footer-mark border-right">
-                <img src="assets/xlogo.svg" alt="Xavier logo mark" class="footer-logo">
+                <div class="footer-logo-3d" id="footer-logo-3d" role="img" aria-label="Interactive 3D Xavier logo mark — drag or click to spin"></div>
+                <noscript><img src="assets/xlogo.svg" alt="Xavier logo mark" class="footer-logo"></noscript>
             </div>
             <div class="footer-main">
                 <div class="hud-label">
@@ -280,6 +281,7 @@
             </svg>
         <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
     <script src="hero-physics.js"></script>
+    <script src="logo-3d.js"></script>
     <script>
         // Hero title: gradient highlight follows the cursor
         const heroTitle = document.querySelector('.hero-title');
