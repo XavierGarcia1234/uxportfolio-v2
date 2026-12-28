@@ -594,14 +594,14 @@
                 isoDate: '2027-01-17',
                 shortDate: 'Jan 17',
                 weekday: 'Sun',
-                city: 'CUSCO -> CUZ (PM)',
-                headline: 'Final Day in Cusco, 21:45 Evening Check-Out & Airport Ride for 12:05 AM Flight',
+                city: 'CUSCO -> CUZ (21:30)',
+                headline: 'Final Day in Cusco, 21:30 Evening Check-Out & Airport Taxi for 12:05 AM Flight',
                 lodging: {
-                    type: 'conflict',
-                    text: '⚠ UPDATE TAXI FROM MON 03:15 AM -> SUN 21:45 (9:45 PM)!',
+                    type: 'checkout',
+                    text: 'KEEP ROOM UNTIL 21:30 · TAXI TO CUZ CONFIRMED',
                     nightBooked: true
                 },
-                slots: { am: 'open', pm: 'open', eve: 'gap', night: 'transit' },
+                slots: { am: 'open', pm: 'open', eve: 'transit', night: 'transit' },
                 hasCheckTransition: true,
                 events: [
                     {
@@ -626,23 +626,23 @@
                     },
                     {
                         time: '10:00',
-                        endTime: '21:30',
+                        endTime: '21:15',
                         kind: 'open',
                         tag: 'OPEN DAY + LATE ROOM BASE',
-                        code: 'KEEP ROOM UNTIL ~21:45',
+                        code: 'KEEP ROOM UNTIL 21:30',
                         title: 'Final Cusco Sightseeing, Dinner & Evening Pack/Rest in Room',
                         location: 'Base: Hotel Hacienda Cusco Centro Histórico',
-                        notes: 'Perk of having the room booked through Jan 18: no 10:00 AM morning rush — keep your room all afternoon and evening to shower, pack, and rest before heading to the airport at 9:45 PM!'
+                        notes: 'Perk of having the room booked through Jan 18: no 10:00 AM morning rush — keep your room all afternoon and evening to shower, pack, and rest before your 9:30 PM taxi!'
                     },
                     {
-                        time: '21:45',
-                        endTime: '22:05',
-                        kind: 'gap',
-                        tag: 'ACTION NEEDED · RESCHEDULE TAXI!',
-                        code: 'CURRENTLY SET FOR MON 03:15 AM',
-                        title: 'Change Booking.com Taxi (#906415850) to Sun Jan 17 at 9:45 PM & Check Out',
-                        location: 'Hotel Hacienda Cusco -> Cusco Airport (CUZ)',
-                        notes: '12:05 AM Monday (LA 2222) is 5 minutes after midnight TONIGHT (Sunday night)! Your Booking.com airport taxi is still scheduled for Mon Jan 18 at 3:15 AM (3 hours after takeoff) — move that taxi pickup to Sun Jan 17 at ~9:45 PM (21:45) and check out at reception before leaving.'
+                        time: '21:30',
+                        endTime: '21:55',
+                        kind: 'transit',
+                        tag: 'AIRPORT TAXI · UPDATED & CONFIRMED',
+                        code: '9:30 PM PICKUP · PAID',
+                        title: 'Booking.com Taxi: Hotel Hacienda Cusco -> Cusco Airport (CUZ)',
+                        location: 'Calle Nueva Alta 643 (Note: Booking.com pin says Calle Fierro) -> CUZ',
+                        notes: 'Check out at Hotel Hacienda front desk and head to CUZ (~2h 10m buffer before 12:05 AM LA 2222). Small heads-up: Booking.com’s update email snapped the street pin to Calle Fierro (1 block over) — reply to the driver’s 7:30 PM SMS with "Hotel Hacienda Cusco, Calle Nueva Alta 643" so they pull right up to the lobby!'
                     }
                 ]
             },
@@ -783,10 +783,10 @@
                     <div class="metric-value">${nightsBooked}/${nightsRequired.length}</div>
                     <div class="metric-sub">ALL 10 NIGHTS CONFIRMED</div>
                 </button>
-                <button type="button" class="metric-cell is-interactive ${totalGapItems > 0 ? 'has-alert' : 'has-warn'}" data-jump-filter="gaps">
-                    <div class="metric-label"><span>RISKS &amp; ACTIONS</span><span>INSPECT ↗</span></div>
-                    <div class="metric-value">${totalRiskItems} ALERTS</div>
-                    <div class="metric-sub">JAN 17 TAXI TIME · US$220 TREK</div>
+                <button type="button" class="metric-cell is-interactive ${totalGapItems > 0 ? 'has-alert' : 'is-ok'}" data-jump-filter="gaps">
+                    <div class="metric-label"><span>CRITICAL HOLES</span><span>INSPECT ↗</span></div>
+                    <div class="metric-value">${totalGapItems === 0 ? '0 HOLES' : `${totalGapItems} ISSUES`}</div>
+                    <div class="metric-sub">${totalGapItems === 0 ? `${totalWarnItems} REMINDERS (US$220 TREK · POD)` : 'ACTION NEEDED'}</div>
                 </button>
                 <div class="metric-cell">
                     <div class="metric-label"><span>GMAIL SYNCED</span><span>VERIFIED</span></div>
