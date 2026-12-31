@@ -53,11 +53,11 @@
                 <div class="hud-label">
                     <span class="hud-number">00</span>
                     <span class="hud-divider">/</span>
-                    <span class="hud-title">MONTREAL // LIMA // CUSCO · SALKANTAY &amp; MACHU PICCHU</span>
+                    <span class="hud-title">MONTREAL // LIMA // CUSCO · SALKANTAY, MACHU PICCHU &amp; RAINBOW MTN</span>
                 </div>
                 <h1 class="hero-title">Peru · Jan 08 — 18.</h1>
                 <p class="itin-hero-desc">
-                    Complete timeline synced from starred Gmail confirmations: all 4 flights, 2 Cusco airport taxis, Lima Sleepover pod, both Hotel Hacienda Cusco stays, and the 4-day Salkantay Trek + Huayna Picchu (Circuit 3-A).
+                    Complete timeline synced from Gmail confirmations: all 4 flights, 2 Cusco airport taxis, Lima Sleepover pod, both Hotel Hacienda Cusco stays, 4-day Salkantay Trek + Huayna Picchu (Circuit 3-A), and the Jan 16 Rainbow Mountain ATV Tour.
                 </p>
                 <div class="itin-mock-note">
                     <span><strong>BAGS OK ON ALL 4 FLIGHTS</strong> · Checked ≤23kg / 158cm · Carry-on ≤55×35×23cm &amp; ≤10kg · Personal item ≤43×33×16cm</span>
@@ -190,7 +190,7 @@
                         code: 'OTTAWA -> MONTREAL',
                         title: 'Head to Montreal-Trudeau Intl (YUL)',
                         location: 'Ottawa -> Montreal (YUL)',
-                        notes: 'No VIA Rail/bus ticket found in Gmail — confirm drive/ride/parking to reach YUL by ~15:45–16:00. Pre-trip check: reply "Everything is correct" + send passport photo to Machu Picchu Team.'
+                        notes: 'No VIA Rail/bus ticket found in Gmail — confirm drive/ride/parking to reach YUL by ~15:45–16:00. (Both Salkantay & Rainbow Mountain ATV passport confirmations already sent to Machu Picchu Team.)'
                     },
                     {
                         time: '16:00',
@@ -326,7 +326,7 @@
                         code: 'NO TOURS BOOKED',
                         title: 'Open Cusco / Sacred Valley Day',
                         location: 'Cusco (Sacsayhuamán, San Blas, San Pedro Market, or Pisac)',
-                        notes: 'Full free day to explore and adjust to altitude before Tuesday’s trek. Withdraw Peruvian soles (S/) cash for trail water, S/ 20 Humantay Lake entry, and tips.'
+                        notes: 'Full free day to explore and adjust to altitude before Tuesday’s trek. Withdraw Peruvian soles (S/) cash for trail water, S/ 20 Humantay Lake entry, S/ 30 Rainbow Mountain entry, and tips.'
                     }
                 ]
             },
@@ -546,7 +546,7 @@
                         code: 'STANDARD DOUBLE · PAID US$256.39',
                         title: 'Check In: Hotel Hacienda Cusco Centro Histórico (Stay #2)',
                         location: 'Calle Nueva Alta 643, Cusco City Centre (+51 974 791 949)',
-                        notes: 'Paid in full (non-refundable). Arriving ~7 PM is well within the 12:00–00:00 check-in window — reclaim stored suitcase & present passport + Peru entry stamp.'
+                        notes: 'Paid in full (non-refundable). Arriving ~7 PM is well within the 12:00–00:00 check-in window — reclaim stored suitcase, present passport + Peru entry stamp, and get an early night ahead of tomorrow’s 04:15 AM Rainbow Mountain ATV pickup.'
                     }
                 ]
             },
@@ -556,35 +556,45 @@
                 isoDate: '2027-01-16',
                 shortDate: 'Jan 16',
                 weekday: 'Sat',
-                city: 'CUSCO',
-                headline: 'Post-Trek Recovery & Open Sightseeing Day in Cusco',
+                city: 'RAINBOW MTN ATV',
+                headline: '04:15 AM Pickup: Rainbow Mountain Individual ATV Tour -> 17:00 Plaza Regocijo',
                 lodging: {
                     type: 'staying',
                     text: 'STAYING · HOTEL HACIENDA CUSCO (NIGHT 2/3 · PAID)',
                     nightBooked: true
                 },
-                slots: { am: 'open', pm: 'open', eve: 'open', night: 'lodging' },
+                slots: { am: 'planned', pm: 'planned', eve: 'open', night: 'lodging' },
                 hasCheckTransition: false,
                 events: [
                     {
-                        time: '05:30',
-                        endTime: '09:00',
-                        kind: 'food',
-                        tag: 'HOTEL BREAKFAST',
-                        code: 'INCLUDED',
-                        title: 'Buffet Breakfast at Hotel Hacienda Cusco',
-                        location: 'Calle Nueva Alta 643',
-                        notes: 'Included with stay.'
+                        time: '04:15',
+                        endTime: '04:20',
+                        kind: 'transit',
+                        tag: 'ATV PICKUP · BRING PASSPORT + S/30 CASH',
+                        code: 'MPT-20261230-230227-989 · CONFIRMED',
+                        title: 'Machu Picchu Team Pickup at Hotel Hacienda Cusco -> Japura',
+                        location: 'Hotel Hacienda Cusco Centro Histórico (Calle Nueva Alta 643)',
+                        notes: 'Details & passport photo confirmed with Machu Picchu Team. Bring ORIGINAL PASSPORT, S/ 30 cash entrance fee (optional S/ 100 horse), water/drinks & warm layers. Hotel 05:30 breakfast skipped — tour breakfast included (pickup delay contact: +51 941 514 963).'
                     },
                     {
-                        time: '09:30',
+                        time: '04:20',
+                        endTime: '17:00',
+                        kind: 'activity',
+                        tag: 'RAINBOW MOUNTAIN ATV TOUR',
+                        code: '1× INDIVIDUAL ATV · US$70 PAID',
+                        title: 'Rainbow Mountain ATV Tour: Ride the Andes, Skip the Long Climb',
+                        location: 'Cusco -> Japura (Breakfast, Safety Practice & ATV Ride) -> Rainbow Mountain -> Plaza Regocijo',
+                        notes: 'Paid in full ($0.00 balance; US$72.79 online w/ fee; non-pork meals on file). Includes round-trip transport, breakfast, supervised ATV training, individual ATV + helmet + fuel, bilingual guide, and buffet lunch. Note: ATV damage/accident insurance not included — follow guide safety instructions. Returns to Plaza Regocijo at ~5:00 PM (~8–10 min walk to Hotel Hacienda).'
+                    },
+                    {
+                        time: '17:00',
                         endTime: 'EVENING',
                         kind: 'open',
-                        tag: 'OPEN RECOVERY DAY',
-                        code: 'NO TOURS BOOKED',
-                        title: 'Free Post-Trek Day in Cusco',
-                        location: 'Cusco Centro Histórico / San Blas',
-                        notes: 'Completely open recovery day after hiking Salkantay & Huayna Picchu (massage, cafes, museums, souvenir shopping).'
+                        tag: 'OPEN EVENING IN CUSCO',
+                        code: 'PLAZA REGOCIJO -> HOTEL',
+                        title: 'Post-Tour Rest & Dinner in Cusco Historic Center',
+                        location: 'Plaza Regocijo / Calle Nueva Alta 643',
+                        notes: 'Free evening in Cusco after returning to Plaza Regocijo around 5:00 PM.'
                     }
                 ]
             },
@@ -791,7 +801,7 @@
                 <div class="metric-cell">
                     <div class="metric-label"><span>GMAIL SYNCED</span><span>VERIFIED</span></div>
                     <div class="metric-value">${plannedItems}</div>
-                    <div class="metric-sub">4 FLIGHTS · 2 TAXIS · HOTELS · TREK</div>
+                    <div class="metric-sub">4 FLIGHTS · 2 TAXIS · HOTELS · TREK + ATV</div>
                 </div>
             `;
 
@@ -869,8 +879,8 @@
                 const hasWarn = !hasGap && warns > 0;
                 const hasOpen = !hasGap && !hasWarn && opens > 0;
                 const isToday = day.isoDate === todayIso;
-                // Open Day 2 (arrival + Sleepover + Cusco check-in), Day 10 (Sun night taxi update), and Day 11 (LA 2222 -> AC89) by default
-                const defaultOpen = isToday || day.id === 'jan-09' || day.id === 'jan-17' || day.id === 'jan-18';
+                // Open Day 2 (arrival + Sleepover + Cusco check-in), Day 9 (Rainbow Mtn ATV), Day 10 (Sun night taxi), and Day 11 (LA 2222 -> AC89) by default
+                const defaultOpen = isToday || day.id === 'jan-09' || day.id === 'jan-16' || day.id === 'jan-17' || day.id === 'jan-18';
 
                 const eventsHtml = day.events.map(ev => `
                     <div class="timeline-item" data-kind="${ev.kind}">
