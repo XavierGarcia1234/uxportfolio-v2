@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Design &amp; Delivery | Xavier</title>
+    <meta name="description" content="High-converting, premium websites that turn visitors into paying customers. Stop losing business to competitors and establish a strong online presence today.">
+    <link rel="icon" type="image/svg+xml" href="assets/xlogo.svg">
+
+    <!-- Google Fonts (Portfolio Design System) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="web-design.css?v=7">
+
+    <!-- Supabase Client (powers quote form & Owner Portal inbox) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+</head>
+<body>
+
+    <!-- Right HUD Ruler -->
+    <div class="hud-ruler" aria-hidden="true">
+        <div class="ruler-tick"><span>00</span></div>
+        <div class="ruler-tick"><span>05</span></div>
+        <div class="ruler-text">WEB DESIGN</div>
+        <div class="ruler-tick"><span>10</span></div>
+        <div class="ruler-tick"><span>15</span></div>
+        <div class="ruler-text">DELIVERY</div>
+    </div>
+
+    <div class="site-wrapper">
+
+        <!-- Sticky Top HUD Navigation -->
+        <nav class="top-nav draw-line-bottom">
+            <a href="index.html" class="nav-brand" aria-label="Xavier — home">
+                <img src="assets/xlogo.svg" alt="Xavier" class="nav-logo">
+            </a>
+            <div class="nav-links">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <a href="design-system.html" class="nav-text">SYSTEM</a>
+                <a href="index.html#about" class="nav-text">ABOUT</a>
+
+                <div class="dropdown-wrapper">
+                    <a href="index.html#work" class="nav-text dropdown-toggle">WORK <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="index.html#case1">Kahi v2.0 Redesign</a>
+                        <a href="index.html#case2">AI-Powered Web Delivery</a>
+                        <a href="index.html#case3">Headless Design System</a>
+                    </div>
+                </div>
+
+                <a href="web-design.html" class="nav-text active">WEB DESIGN</a>
+
+                <a href="#quote" class="btn-primary">LET'S TALK</a>
+            </div>
+        </nav>
+
+        <!-- 00 / Hero Section -->
+        <section class="wd-hero draw-line-bottom">
+            <div class="wd-hero-content border-right">
+                <div class="hero-top-row">
+                    <div class="hud-label" style="gap: 0.75rem; margin-bottom: 0;">
+                        <span class="status-dot"></span>
+                        <span class="hud-title">WEB DESIGN &amp; CLIENT DELIVERY</span>
+                    </div>
+                    <div class="hint-wrapper">
+                        <span class="box-hud__hint">DRAG &amp; TILT PREVIEW</span>
+                        <svg class="grab-hint-arrow" viewBox="0 0 192.8 59.46" fill="currentColor" aria-hidden="true">
+                            <path d="M187.21,31.93l.37-10.7,5.22.16-.33,19.14-17.8,4.03-1.22-5.06,9.54-2.31C158.99,16.64,129.56,3.16,98,4.94c-19.19,1.08-39.77,7.95-53.95,21.93,4.24,2.71,8.16,5.1,11.65,8.54,5.77,5.69,7.91,12.81,3.39,19.19-2.26,3.19-6.45,5.07-11.01,4.84-7.35-.37-12.87-6.32-13.68-13.72-.75-6.88,1.4-13.45,5.56-19.29-7.87-3.9-15.7-7.37-24.19-8.99l-4.01-.77L.16,14.81l-.16-.55,13.91,2.03,5.5,1.19c7.44,1.61,14.33,4.5,21.51,7.82C58.81,6.22,87.61-1.61,113.5.27c27.25,1.99,51.82,14.2,73.71,31.65ZM42.86,28.17c-4.1,5.33-6.21,11.45-5.53,17.63.54,4.89,3.63,9.06,8.12,10.57,4.64,1.56,9.41.14,11.95-3.29,6.73-9.11-4.54-19.68-14.55-24.91Z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h1 class="hero-title">Stop losing customers to your competitors.</h1>
+
+                <p class="hero-desc">
+                    I build premium, high-converting websites designed to turn visitors into booked jobs. Stop losing leads—I'll create a powerful online presence that brings those customers directly to you instead of your competitors.
+                </p>
+
+                <div class="hero-ctas">
+                    <a href="#quote" class="btn btn-filled">WORK WITH ME</a>
+                    <a href="#portfolio" class="btn btn-outline">SEE MY WORK</a>
+                </div>
+            </div>
+
+            <div class="wd-hero-visual">
+                <div class="wd-browser-mockup">
+                    <div class="wd-window-bar">
+                        <span class="wd-win-dots" aria-hidden="true">
+                            <span class="wd-win-dot"></span>
+                            <span class="wd-win-dot"></span>
+                            <span class="wd-win-dot wd-win-dot--accent"></span>
+                        </span>
+                        <span class="wd-win-url">HTTPS://YOUR-BUSINESS.COM</span>
+                        <span class="wd-win-badge">LIVE</span>
+                    </div>
+
+                    <div class="wd-browser-viewport">
+                        <div class="wd-scroll-content">
+                            <!-- Pass 1 (duplicated below for seamless infinite drag-scroll) -->
+                            <div class="wd-wire-hero">
+                                <span class="wd-wire-kicker">● TOP-RATED LOCAL SERVICE</span>
+                                <div>
+                                    <div class="wd-wire-headline-bar"></div>
+                                    <div class="wd-wire-sub-bar"></div>
+                                </div>
+                                <span class="wd-wire-cta-pill">GET FREE QUOTE →</span>
+                            </div>
+                            <div class="wd-wire-row">
+                                <div class="wd-wire-box wd-wire-box--center">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                </div>
+                                <div class="wd-wire-box">
+                                    <div class="wd-wire-line" style="width: 68%;"></div>
+                                    <div class="wd-wire-line--muted" style="width: 90%;"></div>
+                                    <div class="wd-wire-line--muted" style="width: 54%;"></div>
+                                </div>
+                            </div>
+                            <div class="wd-wire-strip">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                <div class="wd-wire-line" style="width: 62%;"></div>
+                            </div>
+                            <div class="wd-wire-box wd-wire-box--center" style="margin-bottom: 0.85rem;">
+                                <div class="wd-wire-line" style="width: 36%;"></div>
+                                <div style="display: flex; gap: 1rem; margin-top: 0.25rem;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                                </div>
+                            </div>
+
+                            <!-- Pass 2 (exact duplicate for seamless loop) -->
+                            <div class="wd-wire-hero" aria-hidden="true">
+                                <span class="wd-wire-kicker">● TOP-RATED LOCAL SERVICE</span>
+                                <div>
+                                    <div class="wd-wire-headline-bar"></div>
+                                    <div class="wd-wire-sub-bar"></div>
+                                </div>
+                                <span class="wd-wire-cta-pill">GET FREE QUOTE →</span>
+                            </div>
+                            <div class="wd-wire-row" aria-hidden="true">
+                                <div class="wd-wire-box wd-wire-box--center">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                </div>
+                                <div class="wd-wire-box">
+                                    <div class="wd-wire-line" style="width: 68%;"></div>
+                                    <div class="wd-wire-line--muted" style="width: 90%;"></div>
+                                    <div class="wd-wire-line--muted" style="width: 54%;"></div>
+                                </div>
+                            </div>
+                            <div class="wd-wire-strip" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                <div class="wd-wire-line" style="width: 62%;"></div>
+                            </div>
+                            <div class="wd-wire-box wd-wire-box--center" style="margin-bottom: 0.85rem;" aria-hidden="true">
+                                <div class="wd-wire-line" style="width: 36%;"></div>
+                                <div style="display: flex; gap: 1rem; margin-top: 0.25rem;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 / Client Showcase Video Carousel -->
+        <section id="portfolio" class="draw-line-bottom">
+            <div class="section-header">
+                <div class="hud-label">
+                    <span class="hud-number">01</span>
+                    <span class="hud-divider">/</span>
+                    <span class="hud-title">MY WORK</span>
+                </div>
+                <div class="hud-subtitle">INTERACTIVE CLIENT SHOWCASE</div>
+            </div>
+
+            <div class="wd-section-intro reveal">
+                <h2 class="wd-section-title">See My Premium Quality.</h2>
+                <p class="wd-section-lead">
+                    Interact with the showcase below to see the caliber of sites I build. I don't do cheap templates; I craft digital experiences.
+                </p>
+            </div>
+
+            <div class="wd-showcase-body reveal">
+                <div class="wd-carousel-stage">
+                    <button type="button" class="wd-carousel-btn wd-carousel-arrow wd-carousel-arrow--prev" id="btn-prev" aria-label="Previous client project">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+
+                    <!-- Build 01: Sparkle Window Cleaning -->
+                    <article
+                        class="wd-carousel-card is-prev"
+                        data-index="0"
+                        data-title="Sparkle Window Cleaning"
+                        data-desc="Visually captivating design tailored to highlight sparkling clean results."
+                    >
+                        <div class="wd-window-bar">
+                            <span class="wd-win-dots" aria-hidden="true">
+                                <span class="wd-win-dot"></span>
+                                <span class="wd-win-dot"></span>
+                                <span class="wd-win-dot wd-win-dot--accent"></span>
+                            </span>
+                            <span class="wd-win-url">01 // SPARKLE WINDOW CLEANING</span>
+                            <span class="wd-win-badge">CLIENT BUILD</span>
+                        </div>
+                        <div class="wd-carousel-media">
+                            <video
+                                class="wd-showcase-video"
+                                poster="assets/web-design/sparkle-window-poster.webp"
+                                muted
+                                loop
+                                playsinline
+                                preload="metadata"
+                            >
+                                <source src="assets/web-design/sparkle-window.webm" type="video/webm">
+                                <source src="assets/web-design/sparkle-window.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </article>
+
+                    <!-- Build 02: Majestic Garage Doors (Active initially) -->
+                    <article
+                        class="wd-carousel-card is-active"
+                        data-index="1"
+                        data-title="Majestic Garage Doors"
+                        data-desc="Visually stunning, high-converting design with premium animations."
+                        data-link="https://majesticgaragedoors.com"
+                    >
+                        <div class="wd-window-bar">
+                            <span class="wd-win-dots" aria-hidden="true">
+                                <span class="wd-win-dot"></span>
+                                <span class="wd-win-dot"></span>
+                                <span class="wd-win-dot wd-win-dot--accent"></span>
+                            </span>
+                            <span class="wd-win-url">02 // MAJESTICGARAGEDOORS.COM</span>
+                            <span class="wd-win-badge">LIVE SITE ↗</span>
+                        </div>
+                        <div class="wd-carousel-media">
+                            <video
+                                class="wd-showcase-video"
+                                poster="assets/web-design/majestic-garage-poster.webp"
+                                muted
+                                loop
+                                playsinline
+                                preload="metadata"
+                            >
+                                <source src="assets/web-design/majestic-garage.webm" type="video/webm">
+                                <source src="assets/web-design/majestic-garage.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </article>
+
+                    <!-- Build 03: Abby Roofing -->
+                    <article
+                        class="wd-carousel-card is-next"
+                        data-index="2"
+                        data-title="Abby Roofing"
+                        data-desc="Conversion-first layout packed with essential info to build trust instantly."
+                    >
+                        <div class="wd-window-bar">
+                            <span class="wd-win-dots" aria-hidden="true">
+                                <span class="wd-win-dot"></span>
+                                <span class="wd-win-dot"></span>
+                                <span class="wd-win-dot wd-win-dot--accent"></span>
+                            </span>
+                            <span class="wd-win-url">03 // ABBY ROOFING</span>
+                            <span class="wd-win-badge">CLIENT BUILD</span>
+                        </div>
+                        <div class="wd-carousel-media">
+                            <video
+                                class="wd-showcase-video"
+                                poster="assets/web-design/abby-roofing-poster.webp"
+                                muted
+                                loop
+                                playsinline
+                                preload="metadata"
+                            >
+                                <source src="assets/web-design/abby-roofing.webm" type="video/webm">
+                                <source src="assets/web-design/abby-roofing.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </article>
+
+                    <button type="button" class="wd-carousel-btn wd-carousel-arrow wd-carousel-arrow--next" id="btn-next" aria-label="Next client project">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+
+                <div class="wd-showcase-footer">
+                    <div class="wd-showcase-info">
+                        <div class="wd-showcase-meta">
+                            <span class="card-num bg-accent" id="showcase-idx">02 / 03</span>
+                            <span class="card-category">PRODUCTION DEPLOYMENT</span>
+                            <a href="https://majesticgaragedoors.com" target="_blank" rel="noopener" class="card-link" id="showcase-live-link" style="margin-left: 0.5rem;">VISIT LIVE SITE ↗</a>
+                        </div>
+                        <h3 id="showcase-title">Majestic Garage Doors</h3>
+                        <p id="showcase-desc">Visually stunning, high-converting design with premium animations.</p>
+                    </div>
+                    <a href="#quote" class="btn btn-filled">I WANT A SITE LIKE THIS</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 / Why Your Business Needs a Website -->
+        <section id="value" class="draw-line-bottom">
+            <div class="section-header">
+                <div class="hud-label">
+                    <span class="hud-number">02</span>
+                    <span class="hud-divider">/</span>
+                    <span class="hud-title">WHY A WEBSITE?</span>
+                </div>
+                <div class="hud-subtitle">CONVERSION-FIRST ARCHITECTURE</div>
+            </div>
+
+            <div class="wd-section-intro reveal">
+                <h2 class="wd-section-title">Why Your Business Needs a Website.</h2>
+                <p class="wd-section-lead">
+                    Having a Facebook page isn't enough anymore. Customers trust businesses that look professional and are easy to find when they have an emergency.
+                </p>
+            </div>
+
+            <!-- Feature 01: Get Found, Get Hired -->
+            <div class="wd-feature-row reveal">
+                <div class="wd-feature-copy border-right">
+                    <div class="card-hud">
+                        <span class="card-num bg-accent">01</span>
+                        <span class="card-category">SEARCH VISIBILITY</span>
+                    </div>
+                    <h3>Get Found, Get Hired.</h3>
+                    <p>
+                        When a homeowner has an emergency, they search Google. I design your site to put your business front and center, looking incredibly professional so they call you, not the competition.
+                    </p>
+                    <ul class="wd-check-list">
+                        <li>
+                            <span class="wd-check-icon" aria-hidden="true">✓</span>
+                            <span>Local SEO Optimized</span>
+                        </li>
+                        <li>
+                            <span class="wd-check-icon" aria-hidden="true">✓</span>
+                            <span>Premium Brand Design</span>
+                        </li>
+                    </ul>
+                    <div>
+                        <a href="#quote" class="btn btn-outline btn-sm">START GETTING MORE CALLS ↗</a>
+                    </div>
+                </div>
+
+                <div class="wd-feature-stage">
+                    <div class="wd-hud-card">
+                        <div class="wd-window-bar">
+                            <span class="wd-win-dots" aria-hidden="true">
+                                <span class="wd-win-dot"></span>
+                                <span class="wd-win-dot"></span>
+                                <span class="wd-win-dot wd-win-dot--accent"></span>
+                            </span>
+                            <span class="wd-win-url">LOCAL SEARCH // RANKING</span>
+                            <span class="wd-win-badge">SEO</span>
+                        </div>
+                        <div class="wd-hud-card-body">
+                            <div class="wd-search-bar-mock">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                <span>emergency service near me</span>
+                            </div>
+                            <div class="wd-search-result-mock">
+                                <div class="wd-search-result-top">
+                                    <span>#1 TOP LOCAL RESULT</span>
+                                    <span>5.0 ★★★★★</span>
+                                </div>
+                                <div class="wd-wire-line" style="width: 65%; margin-bottom: 0.5rem; background: var(--ink); opacity: 0.85;"></div>
+                                <div class="wd-animate-width"></div>
+                            </div>
+                            <div class="wd-wire-box" style="min-height: 54px; opacity: 0.45;">
+                                <div class="wd-wire-line" style="width: 52%;"></div>
+                                <div class="wd-wire-line--muted" style="width: 78%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 02: Lightning Fast, Zero Friction -->
+            <div class="wd-feature-row reveal">
+                <div class="wd-feature-stage border-right">
+                    <div class="wd-hud-card">
+                        <div class="wd-window-bar">
+                            <span class="wd-win-dots" aria-hidden="true">
+                                <span class="wd-win-dot"></span>
+                                <span class="wd-win-dot"></span>
+                                <span class="wd-win-dot wd-win-dot--accent"></span>
+                            </span>
+                            <span class="wd-win-url">PERFORMANCE &amp; MANAGED HOSTING</span>
+                            <span class="wd-win-badge">FAST</span>
+                        </div>
+                        <div class="wd-speed-gauge">
+                            <div class="wd-bolt-ring">
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+                            </div>
+                            <div class="hud-subtitle" style="color: var(--ink);">ZERO TECH JARGON · UPDATES INCLUDED</div>
+                        </div>
+                        <div class="wd-speed-metrics">
+                            <div class="wd-speed-metric">
+                                <strong>&lt; 1.0s</strong>
+                                <span>LOAD TIME</span>
+                            </div>
+                            <div class="wd-speed-metric">
+                                <strong>100%</strong>
+                                <span>MANAGED</span>
+                            </div>
+                            <div class="wd-speed-metric">
+                                <strong>24/7</strong>
+                                <span>UPTIME</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wd-feature-copy">
+                    <div class="card-hud">
+                        <span class="card-num bg-accent">02</span>
+                        <span class="card-category">TURNKEY DELIVERY</span>
+                    </div>
+                    <h3>Lightning Fast, Zero Friction.</h3>
+                    <p>
+                        You don't have time to wait weeks for a designer or deal with confusing tech jargon. I build lightning-fast, premium websites—quickly and painlessly.
+                    </p>
+                    <p>
+                        Need changes? Just ask. I handle all updates, hosting, and bug fixes so you can focus on running your business.
+                    </p>
+                    <ul class="wd-check-list">
+                        <li>
+                            <span class="wd-check-icon" aria-hidden="true">✓</span>
+                            <span>Managed Hosting &amp; Updates</span>
+                        </li>
+                        <li>
+                            <span class="wd-check-icon" aria-hidden="true">✓</span>
+                            <span>Fast Turnaround Time</span>
+                        </li>
+                    </ul>
+                    <div>
+                        <a href="#quote" class="btn btn-outline btn-sm">GET YOUR SITE FAST ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 03: Perfect on Every Phone -->
+            <div class="wd-feature-row reveal">
+                <div class="wd-feature-copy border-right">
+                    <div class="card-hud">
+                        <span class="card-num bg-accent">03</span>
+                        <span class="card-category">MOBILE-FIRST UX</span>
+                    </div>
+                    <h3>Perfect on Every Phone.</h3>
+                    <p>
+                        Over 70% of local searches happen on a mobile phone. If your site looks broken, the customer leaves. I build "Mobile-First", guaranteeing a flawless experience that turns visitors into booked jobs.
+                    </p>
+                    <ul class="wd-check-list">
+                        <li>
+                            <span class="wd-check-icon" aria-hidden="true">✓</span>
+                            <span>Mobile-First Responsive</span>
+                        </li>
+                        <li>
+                            <span class="wd-check-icon" aria-hidden="true">✓</span>
+                            <span>One-Tap Calling &amp; Booking</span>
+                        </li>
+                    </ul>
+                    <div>
+                        <a href="#quote" class="btn btn-outline btn-sm">SEE THE MOBILE DIFFERENCE ↗</a>
+                    </div>
+                </div>
+
+                <div class="wd-feature-stage">
+                    <div class="wd-phone-mock" aria-hidden="true">
+                        <div class="wd-phone-notch"></div>
+                        <div class="wd-phone-hero">
+                            <span class="wd-wire-kicker">● MOBILE-FIRST</span>
+                            <div>
+                                <div class="wd-wire-headline-bar" style="width: 82%; height: 9px;"></div>
+                                <div class="wd-wire-sub-bar" style="width: 56%; height: 5px;"></div>
+                            </div>
+                        </div>
+                        <div class="wd-wire-box" style="min-height: 56px;">
+                            <div class="wd-wire-line" style="width: 76%;"></div>
+                            <div class="wd-wire-line--muted" style="width: 92%;"></div>
+                        </div>
+                        <div class="wd-wire-box" style="min-height: 56px;">
+                            <div class="wd-wire-line" style="width: 64%;"></div>
+                            <div class="wd-wire-line--muted" style="width: 86%;"></div>
+                        </div>
+                        <div class="wd-phone-cta">TAP TO BOOK NOW →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 / Optional Premium Add-On: Owner Portal CRM -->
+        <section id="crm" class="wd-addon-section draw-line-bottom">
+            <div class="section-header">
+                <div class="hud-label">
+                    <span class="hud-number">03</span>
+                    <span class="hud-divider">/</span>
+                    <span class="hud-title">OWNER PORTAL CRM</span>
+                </div>
+                <span class="wd-addon-pill">★ PREMIUM ADD-ON</span>
+            </div>
+
+            <div class="wd-crm-grid reveal">
+                <div class="wd-crm-copy border-right">
+                    <div class="card-hud">
+                        <span class="card-num bg-accent">★ ADD-ON</span>
+                        <span class="card-category">OPTIONAL UPGRADE · LEAD INBOX</span>
+                    </div>
+                    <h2>Never Lose a Lead Again.</h2>
+                    <p>
+                        Most websites just send form submissions to your busy email inbox where they get buried under spam. By the time you find them, the customer has hired someone else.
+                    </p>
+                    <p>
+                        As an optional upgrade, add a built-in <strong>Owner Portal CRM</strong> to your site. It organizes every incoming request into a clean, private inbox right on your website—log in, see who needs help, and close the deal.
+                    </p>
+                    <div class="hero-ctas" style="margin-top: 1.5rem; flex-wrap: wrap;">
+                        <a href="#quote" class="btn btn-filled">★ ADD TO MY SITE</a>
+                        <button type="button" class="btn btn-outline btn-sm" id="crm-replay-btn">↺ REPLAY LOGIN</button>
+                    </div>
+                </div>
+
+                <div class="wd-crm-stage">
+                    <div class="wd-crm-window" id="crm-interactive-mockup">
+                        <!-- Auto-Typing Login Overlay -->
+                        <div class="wd-crm-login-overlay" id="crm-mockup-login">
+                            <div class="wd-crm-lock-badge" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            </div>
+                            <div class="hud-subtitle" style="color: var(--ink); margin-bottom: 1.5rem;">OWNER PORTAL ACCESS</div>
+                            <div class="wd-crm-login-box">
+                                <span class="wd-crm-field-label">EMAIL</span>
+                                <div class="wd-crm-fake-input" id="crm-login-email"></div>
+                                <span class="wd-crm-field-label">PASSWORD</span>
+                                <div class="wd-crm-fake-input" id="crm-login-password" style="letter-spacing: 0.16em;"></div>
+                                <button type="button" class="btn btn-filled" id="crm-login-btn" style="width: 100%;">SECURE LOGIN</button>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Split-Pane Lead Inbox -->
+                        <div class="wd-crm-app" id="crm-mockup-app">
+                            <div class="wd-window-bar">
+                                <span class="wd-win-dots" aria-hidden="true">
+                                    <span class="wd-win-dot"></span>
+                                    <span class="wd-win-dot"></span>
+                                    <span class="wd-win-dot wd-win-dot--accent"></span>
+                                </span>
+                                <span class="wd-win-url">OWNER PORTAL // LEAD INBOX (04)</span>
+                                <span class="wd-win-badge">★ ADD-ON</span>
+                            </div>
+                            <div class="wd-crm-split">
+                                <div class="wd-crm-list" id="crm-mockup-list" role="listbox" aria-label="Sample incoming leads">
+                                    <!-- Populated by web-design.js -->
+                                </div>
+                                <div class="wd-crm-detail" id="crm-mockup-details" aria-live="polite">
+                                    <!-- Populated by web-design.js -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 / Impact Metrics -->
+        <section id="stats" class="draw-line-bottom">
+            <div class="section-header">
+                <div class="hud-label">
+                    <span class="hud-number">04</span>
+                    <span class="hud-divider">/</span>
+                    <span class="hud-title">MARKET REALITY &amp; IMPACT</span>
+                </div>
+                <div class="hud-subtitle">LIVE CLIENT TELEMETRY</div>
+            </div>
+
+            <div class="grid-3 reveal">
+                <div class="wd-stat-cell border-right">
+                    <div class="card-hud" style="margin-bottom: 0;">
+                        <span class="card-num bg-accent">01</span>
+                        <span class="card-category">MOBILE URGENCY</span>
+                    </div>
+                    <div class="wd-stat-num">
+                        <span class="count-up" data-target="70">0</span>%
+                    </div>
+                    <p class="wd-stat-desc">
+                        of local service searches happen on a mobile device during emergencies.
+                    </p>
+                </div>
+
+                <div class="wd-stat-cell border-right">
+                    <div class="card-hud" style="margin-bottom: 0;">
+                        <span class="card-num bg-accent">02</span>
+                        <span class="card-category">CREDIBILITY GAP</span>
+                    </div>
+                    <div class="wd-stat-num">
+                        <span class="count-up" data-target="80">0</span>%
+                    </div>
+                    <p class="wd-stat-desc">
+                        of consumers lose trust in local businesses without a proper online presence.
+                    </p>
+                </div>
+
+                <div class="wd-stat-cell">
+                    <div class="card-hud" style="margin-bottom: 0;">
+                        <span class="card-num bg-accent">03</span>
+                        <span class="card-category">CLIENT PIPELINE</span>
+                    </div>
+                    <div class="wd-stat-num">
+                        <span class="count-up" data-target="5050" id="live-leads-number">0</span>
+                        <svg class="wd-stat-trend" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <p class="wd-stat-desc">
+                        New customer leads generated for my clients to date and counting.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 / Client Testimonials -->
+        <section id="reviews" class="draw-line-bottom">
+            <div class="section-header">
+                <div class="hud-label">
+                    <span class="hud-number">05</span>
+                    <span class="hud-divider">/</span>
+                    <span class="hud-title">CLIENT REVIEWS</span>
+                </div>
+                <div class="hud-subtitle">5.0 ★ SERVICE OWNER FEEDBACK</div>
+            </div>
+
+            <div class="wd-section-intro reveal">
+                <div>
+                    <h2 class="wd-section-title">What Service Owners Say.</h2>
+                    <p class="wd-section-lead" style="margin-top: 1rem;">
+                        Real results from local contractors and service owners who upgraded from word-of-mouth to a dedicated lead machine.
+                    </p>
+                </div>
+                <div class="wd-reviews-header-actions">
+                    <a href="#quote" class="btn btn-outline btn-sm">WORK WITH ME ↗</a>
+                    <div class="wd-reviews-arrows">
+                        <button type="button" class="wd-carousel-btn" id="reviews-prev" aria-label="Scroll reviews left">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button type="button" class="wd-carousel-btn" id="reviews-next" aria-label="Scroll reviews right">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wd-reviews-track" id="wd-reviews-track">
+                <article class="wd-review-card reveal">
+                    <div class="card-hud" style="justify-content: space-between;">
+                        <div style="display: inline-flex; align-items: center; gap: 0.75rem;">
+                            <span class="card-num bg-accent">01</span>
+                            <span class="card-category">VERIFIED REVIEW</span>
+                        </div>
+                        <span class="wd-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                    </div>
+                    <p class="wd-review-quote">
+                        “We used to rely just on word of mouth. Once my new site launched, our phone started ringing with new clients who found us online. The process was fast and completely painless.”
+                    </p>
+                    <div class="wd-reviewer">
+                        <span class="wd-reviewer-name">David R.</span>
+                        <span class="tag" data-color="orange">ROOFING CONTRACTOR</span>
+                    </div>
+                </article>
+
+                <article class="wd-review-card reveal" style="--reveal-delay: 0.08s">
+                    <div class="card-hud" style="justify-content: space-between;">
+                        <div style="display: inline-flex; align-items: center; gap: 0.75rem;">
+                            <span class="card-num bg-accent">02</span>
+                            <span class="card-category">VERIFIED REVIEW</span>
+                        </div>
+                        <span class="wd-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                    </div>
+                    <p class="wd-review-quote">
+                        “The owner portal is a game changer. I no longer lose customer emails in my junk folder. Everything is organized in one spot. And the site looks incredibly high-end.”
+                    </p>
+                    <div class="wd-reviewer">
+                        <span class="wd-reviewer-name">Mark T.</span>
+                        <span class="tag" data-color="blue">PLUMBING SERVICES</span>
+                    </div>
+                </article>
+
+                <article class="wd-review-card reveal" style="--reveal-delay: 0.16s">
+                    <div class="card-hud" style="justify-content: space-between;">
+                        <div style="display: inline-flex; align-items: center; gap: 0.75rem;">
+                            <span class="card-num bg-accent">03</span>
+                            <span class="card-category">VERIFIED REVIEW</span>
+                        </div>
+                        <span class="wd-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                    </div>
+                    <p class="wd-review-quote">
+                        “Whenever I need an edit made, Xavier gets it done in a few days. The support is fantastic. The site pays for itself with the new jobs we get.”
+                    </p>
+                    <div class="wd-reviewer">
+                        <span class="wd-reviewer-name">Sarah L.</span>
+                        <span class="tag" data-color="purple">LANDSCAPING CO.</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 06 / Frequently Asked Questions -->
+        <section id="faq" class="draw-line-bottom">
+            <div class="section-header">
+                <div class="hud-label">
+                    <span class="hud-number">06</span>
+                    <span class="hud-divider">/</span>
+                    <span class="hud-title">FAQ</span>
+                </div>
+                <div class="hud-subtitle">COMMON QUESTIONS</div>
+            </div>
+
+            <div class="wd-faq-layout reveal">
+                <div class="wd-faq-intro border-right">
+                    <div>
+                        <h2>Questions? I've got answers.</h2>
+                        <p>
+                            Everything you need to know about turnaround times, ongoing edits, mobile readiness, and the optional Owner Portal add-on.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="#quote" class="btn btn-outline btn-sm">ASK A QUESTION ↗</a>
+                    </div>
+                </div>
+
+                <div class="wd-faq-list">
+                    <div class="wd-faq-item is-open">
+                        <button type="button" class="wd-faq-trigger" aria-expanded="true">
+                            <span class="wd-faq-num">01</span>
+                            <span class="wd-faq-q">How long does it take to build my site?</span>
+                            <span class="wd-faq-toggle" aria-hidden="true">−</span>
+                        </button>
+                        <div class="wd-faq-panel">
+                            <div class="wd-faq-panel-inner">
+                                <p class="wd-faq-answer">
+                                    I know you need results fast. Once I have the basic info about your business, I typically deliver your stunning, finished website within a few weeks, not months.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wd-faq-item">
+                        <button type="button" class="wd-faq-trigger" aria-expanded="false">
+                            <span class="wd-faq-num">02</span>
+                            <span class="wd-faq-q">I'm not good with computers. Is this hard?</span>
+                            <span class="wd-faq-toggle" aria-hidden="true">+</span>
+                        </button>
+                        <div class="wd-faq-panel">
+                            <div class="wd-faq-panel-inner">
+                                <p class="wd-faq-answer">
+                                    Not at all! I handle absolutely everything. You just focus on your business and answering the phone when new customers call. If you choose the optional Owner Portal add-on, it's designed to be as easy to use as your email.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wd-faq-item">
+                        <button type="button" class="wd-faq-trigger" aria-expanded="false">
+                            <span class="wd-faq-num">03</span>
+                            <span class="wd-faq-q">What if I need to change something later?</span>
+                            <span class="wd-faq-toggle" aria-hidden="true">+</span>
+                        </button>
+                        <div class="wd-faq-panel">
+                            <div class="wd-faq-panel-inner">
+                                <p class="wd-faq-answer">
+                                    I provide fast ongoing support. If you need to add a new service, change your phone number, or fix a bug, just let me know. I handle edits within a week.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wd-faq-item">
+                        <button type="button" class="wd-faq-trigger" aria-expanded="false">
+                            <span class="wd-faq-num">04</span>
+                            <span class="wd-faq-q">Does my site work on phones?</span>
+                            <span class="wd-faq-toggle" aria-hidden="true">+</span>
+                        </button>
+                        <div class="wd-faq-panel">
+                            <div class="wd-faq-panel-inner">
+                                <p class="wd-faq-answer">
+                                    Yes! I design "mobile-first". This is crucial because most of your customers will look you up on their phones, especially during emergencies.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07 / Request Free Quote Form -->
+        <section id="quote" class="draw-line-bottom">
+            <div class="section-header">
+                <div class="hud-label">
+                    <span class="hud-number">07</span>
+                    <span class="hud-divider">/</span>
+                    <span class="hud-title">REQUEST A FREE QUOTE</span>
+                </div>
+                <div class="hud-subtitle">START YOUR PROJECT</div>
+            </div>
+
+            <div class="wd-quote-grid reveal">
+                <div class="wd-quote-copy border-right">
+                    <div>
+                        <div class="card-hud">
+                            <span class="card-num bg-accent">GO</span>
+                            <span class="card-category">FREE CONSULTATION &amp; QUOTE</span>
+                        </div>
+                        <h2>Ready to grow?</h2>
+                        <p>
+                            Stop putting it off. Getting a professional website is the easiest way to legitimize your business and start getting more local customers.
+                        </p>
+                        <p>
+                            Fill out the form to request a free quote and I'll be in touch shortly to discuss how I can help your business thrive.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="hud-subtitle" style="margin-bottom: 0.75rem;">INCLUDED WITH EVERY BUILD</div>
+                        <div class="card-tags" style="margin-bottom: 0;">
+                            <span class="tag" data-color="blue">CUSTOM DESIGN</span>
+                            <span class="tag" data-color="orange">LOCAL SEO</span>
+                            <span class="tag" data-color="red">MOBILE-FIRST</span>
+                            <span class="tag" data-color="purple">★ OPTIONAL CRM ADD-ON</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wd-form-cell">
+                    <form id="aware-contact-form">
+                        <div class="wd-form-row-2">
+                            <div class="wd-field">
+                                <label for="name">YOUR NAME</label>
+                                <input type="text" id="name" class="wd-input" required placeholder="John Doe">
+                            </div>
+                            <div class="wd-field">
+                                <label for="email">EMAIL ADDRESS</label>
+                                <input type="email" id="email" class="wd-input" required placeholder="john@example.com">
+                            </div>
+                        </div>
+
+                        <div class="wd-form-row-2">
+                            <div class="wd-field">
+                                <label for="phone">PHONE NUMBER</label>
+                                <input type="tel" id="phone" class="wd-input" required placeholder="(555) 123-4567">
+                            </div>
+                            <div class="wd-field">
+                                <label for="business">YOUR BUSINESS / SERVICE</label>
+                                <input type="text" id="business" class="wd-input" required placeholder="e.g. Plumbing, Tech">
+                            </div>
+                        </div>
+
+                        <div class="wd-field">
+                            <label for="message">HOW CAN I HELP?</label>
+                            <textarea id="message" class="wd-input" required placeholder="Tell me a bit about your business goals..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-filled" style="width: 100%;">REQUEST FREE QUOTE</button>
+                        <div id="form-status" class="wd-form-status" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Footer (with interactive WebGL2 3D Xavier Logo, Expandable Quote Drawer + Owner Portal Trigger) -->
+        <footer id="contact" class="site-footer wd-expandable-footer">
+            <div class="footer-mark border-right">
+                <div class="footer-logo-3d" id="footer-logo-3d" role="img" aria-label="Interactive 3D Xavier logo mark — drag or click to spin"></div>
+                <noscript><img src="assets/xlogo.svg" alt="Xavier logo mark" class="footer-logo"></noscript>
+            </div>
+            <div class="footer-main">
+                <div class="wd-footer-top">
+                    <div>
+                        <div class="hud-label">
+                            <span class="hud-number">08</span>
+                            <span class="hud-divider">/</span>
+                            <span class="hud-title">DIRECT CONTACT</span>
+                        </div>
+                        <h2 class="footer-title">Got a project in mind? Let's talk.</h2>
+                    </div>
+                    <div class="hero-ctas">
+                        <button
+                            type="button"
+                            class="btn btn-filled wd-quote-toggle-btn"
+                            id="footer-quote-toggle"
+                            aria-expanded="false"
+                            aria-controls="footer-quote-drawer"
+                        >
+                            <span class="wd-quote-toggle-label">REQUEST A QUOTE</span>
+                            <svg class="wd-quote-toggle-glyph" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <a href="mailto:hello@example.com" class="btn btn-outline">SEND AN EMAIL</a>
+                    </div>
+                </div>
+
+                <!-- Expandable Inline HUD Quote Drawer -->
+                <div class="wd-footer-drawer" id="footer-quote-drawer" aria-hidden="true">
+                    <div class="wd-footer-drawer-inner">
+                        <form id="footer-contact-form" class="wd-drawer-form">
+                            <div class="wd-form-row-2 wd-drawer-stagger" style="--stagger: 0;">
+                                <div class="wd-field">
+                                    <label for="footer-name">YOUR NAME</label>
+                                    <input type="text" id="footer-name" name="customer_name" class="wd-input" required placeholder="John Doe">
+                                </div>
+                                <div class="wd-field">
+                                    <label for="footer-email">EMAIL ADDRESS</label>
+                                    <input type="email" id="footer-email" name="customer_email" class="wd-input" required placeholder="john@example.com">
+                                </div>
+                            </div>
+
+                            <div class="wd-form-row-2 wd-drawer-stagger" style="--stagger: 1;">
+                                <div class="wd-field">
+                                    <label for="footer-phone">PHONE NUMBER</label>
+                                    <input type="tel" id="footer-phone" name="customer_phone" class="wd-input" required placeholder="(555) 123-4567">
+                                </div>
+                                <div class="wd-field">
+                                    <label for="footer-business">YOUR BUSINESS / SERVICE</label>
+                                    <input type="text" id="footer-business" name="service_requested" class="wd-input" required placeholder="e.g. Plumbing, Tech">
+                                </div>
+                            </div>
+
+                            <div class="wd-field wd-drawer-stagger" style="--stagger: 2;">
+                                <label for="footer-message">HOW CAN I HELP?</label>
+                                <textarea id="footer-message" name="message" class="wd-input" required placeholder="Tell me a bit about your business goals..."></textarea>
+                            </div>
+
+                            <div class="wd-drawer-submit-row wd-drawer-stagger" style="--stagger: 3;">
+                                <button type="submit" class="btn btn-filled wd-drawer-submit">REQUEST FREE QUOTE</button>
+                                <div id="footer-form-status" class="wd-form-status" style="margin-top: 0;" role="status" aria-live="polite"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2027 XAVIER</span>
+                <button type="button" id="open-admin" class="wd-admin-trigger">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>ADMIN LOGIN</span>
+                </button>
+                <a href="#" class="back-to-top" id="back-to-top">BACK TO TOP ↑</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Owner Portal Admin CRM Modal (Supabase Live Submissions) -->
+    <div class="wd-admin-modal" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div class="wd-admin-dialog">
+            <div class="wd-admin-head">
+                <div class="hud-label" style="margin-bottom: 0; gap: 0.6rem;">
+                    <span class="status-dot"></span>
+                    <span class="hud-title" id="admin-modal-title" style="color: var(--ink);">OWNER PORTAL // LEAD SUBMISSIONS</span>
+                </div>
+                <button type="button" class="wd-admin-close" id="close-admin" aria-label="Close Owner Portal">✕</button>
+            </div>
+
+            <div class="wd-admin-body">
+                <!-- Login View -->
+                <div class="wd-admin-login" id="admin-login-screen">
+                    <div class="wd-crm-lock-badge" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem;">Admin Access</h3>
+                    <p class="hud-subtitle" style="margin-bottom: 2rem;">AUTHENTICATE TO VIEW INCOMING QUOTE SUBMISSIONS</p>
+
+                    <form id="admin-login-form" style="width: 100%; max-width: 360px;">
+                        <div class="wd-field">
+                            <label for="admin-email">EMAIL</label>
+                            <input type="email" id="admin-email" class="wd-input" required>
+                        </div>
+                        <div class="wd-field">
+                            <label for="admin-password">PASSWORD</label>
+                            <input type="password" id="admin-password" class="wd-input" required>
+                        </div>
+                        <button type="submit" class="btn btn-filled" style="width: 100%;">SECURE LOGIN</button>
+                        <div id="login-error" class="wd-form-status is-err" style="text-align: center;"></div>
+                    </form>
+                </div>
+
+                <!-- Authenticated Split-Pane Inbox View -->
+                <div class="wd-admin-inbox" id="admin-inbox-screen">
+                    <div class="wd-inbox-sidebar" id="inbox-list">
+                        <div class="wd-inbox-empty">LOADING SUBMISSIONS...</div>
+                    </div>
+                    <div class="wd-inbox-detail-pane">
+                        <div id="submission-placeholder" class="wd-inbox-empty">
+                            SELECT A LEAD SUBMISSION TO VIEW DETAILS
+                        </div>
+                        <div id="submission-details" class="wd-sub-detail">
+                            <div class="wd-crm-detail-head" style="margin-bottom: 1.25rem;">
+                                <div>
+                                    <h2 id="detail-name" style="font-size: 1.75rem;">Customer Name</h2>
+                                    <div class="wd-crm-detail-date" id="detail-date">Date</div>
+                                </div>
+                            </div>
+                            <div class="wd-crm-contact-row" style="margin-bottom: 1rem;">
+                                <div class="wd-crm-box">
+                                    <div class="wd-crm-box-label">EMAIL</div>
+                                    <div class="wd-crm-box-val" id="detail-email">email@example.com</div>
+                                </div>
+                                <div class="wd-crm-box">
+                                    <div class="wd-crm-box-label">PHONE</div>
+                                    <div class="wd-crm-box-val" id="detail-phone">(555) 123-4567</div>
+                                </div>
+                            </div>
+                            <div class="wd-crm-box" style="margin-bottom: 1rem;">
+                                <div class="wd-crm-box-label">SERVICE NEEDED</div>
+                                <div class="wd-crm-box-val" id="detail-service">Service</div>
+                            </div>
+                            <div class="wd-crm-box">
+                                <div class="wd-crm-box-label">MESSAGE</div>
+                                <div class="wd-crm-box-val" id="detail-message">Message body</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accessibility FAB -->
+    <div class="a11y-fab-wrapper">
+        <div class="a11y-menu" id="a11y-menu">
+            <div class="a11y-menu-header">Accessibility</div>
+            <label class="a11y-toggle">
+                <span>Large Text</span>
+                <input type="checkbox" id="a11y-large-text-toggle">
+                <span class="a11y-slider"></span>
+            </label>
+        </div>
+        <button class="a11y-fab" id="a11y-fab" aria-label="Accessibility Options">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <circle cx="12" cy="4" r="2.5" fill="currentColor" stroke="none"></circle>
+                <path d="M12 9v6"></path>
+                <path d="M4 9h16"></path>
+                <path d="M12 15l-3.5 7"></path>
+                <path d="M12 15l3.5 7"></path>
+            </svg>
+        </button>
+    </div>
+
+    <script src="logo-3d.js?v=2"></script>
+    <script src="web-design.js?v=5"></script>
+</body>
+</html>

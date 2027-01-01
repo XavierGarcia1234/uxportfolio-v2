@@ -931,9 +931,16 @@
         }
 
         requestAnimationFrame(tick);
-        return { canvas };
+        return {
+            canvas,
+            spin(impulseY = 13.5, impulseX = -2.2) {
+                phys.vy += impulseY;
+                phys.vx += impulseX;
+                phys.vScale += 0.95;
+            }
+        };
     }
 
-    window.XavierLogo3D = { mount };
-    mount('#footer-logo-3d');
+    const footerInstance = mount('#footer-logo-3d');
+    window.XavierLogo3D = { mount, instance: footerInstance };
 })();

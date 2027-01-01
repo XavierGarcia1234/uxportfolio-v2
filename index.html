@@ -11,7 +11,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 </head>
 <body>
     
@@ -48,6 +49,8 @@
                         <a href="#case3">Headless Design System</a>
                     </div>
                 </div>
+
+                <a href="web-design.html" class="nav-text">WEB DESIGN</a>
 
                 <a href="#contact" class="btn-primary">LET'S TALK</a>
             </div>
@@ -235,7 +238,7 @@
         </section>
 
         <!-- Footer -->
-        <footer id="contact" class="site-footer">
+        <footer id="contact" class="site-footer wd-expandable-footer">
             <div class="footer-mark border-right">
                 <div class="footer-logo-3d" id="footer-logo-3d" role="img" aria-label="Interactive 3D Xavier logo mark — drag or click to spin"></div>
                 <noscript><img src="assets/xlogo.svg" alt="Xavier logo mark" class="footer-logo"></noscript>
@@ -248,8 +251,58 @@
                 </div>
                 <h2 class="footer-title">Got a project in mind? Let's talk.</h2>
                 <div class="hero-ctas">
-                    <a href="mailto:hello@example.com" class="btn btn-filled" id="footer-email">SEND AN EMAIL</a>
-                    <a href="#" class="btn btn-outline" id="footer-linkedin">LINKEDIN ↗</a>
+                    <button
+                        type="button"
+                        class="btn btn-filled wd-quote-toggle-btn"
+                        id="footer-quote-toggle"
+                        aria-expanded="false"
+                        aria-controls="footer-quote-drawer"
+                    >
+                        <span class="wd-quote-toggle-label">WORK WITH ME</span>
+                        <svg class="wd-quote-toggle-glyph" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <a href="mailto:hello@example.com" class="btn btn-outline" id="footer-email">SEND AN EMAIL</a>
+                </div>
+
+                <!-- Expandable Inline Quote Drawer -->
+                <div class="wd-footer-drawer" id="footer-quote-drawer" aria-hidden="true">
+                    <div class="wd-footer-drawer-inner">
+                        <form id="footer-contact-form" class="wd-drawer-form">
+                            <div class="wd-form-row-2 wd-drawer-stagger" style="--stagger: 0;">
+                                <div class="wd-field">
+                                    <label for="footer-name">YOUR NAME</label>
+                                    <input type="text" id="footer-name" name="customer_name" class="wd-input" required placeholder="John Doe">
+                                </div>
+                                <div class="wd-field">
+                                    <label for="footer-email">EMAIL ADDRESS</label>
+                                    <input type="email" id="footer-email" name="customer_email" class="wd-input" required placeholder="john@example.com">
+                                </div>
+                            </div>
+
+                            <div class="wd-form-row-2 wd-drawer-stagger" style="--stagger: 1;">
+                                <div class="wd-field">
+                                    <label for="footer-phone">PHONE NUMBER</label>
+                                    <input type="tel" id="footer-phone" name="customer_phone" class="wd-input" required placeholder="(555) 123-4567">
+                                </div>
+                                <div class="wd-field">
+                                    <label for="footer-business">YOUR BUSINESS / SERVICE</label>
+                                    <input type="text" id="footer-business" name="service_requested" class="wd-input" required placeholder="e.g. Plumbing, Tech">
+                                </div>
+                            </div>
+
+                            <div class="wd-field wd-drawer-stagger" style="--stagger: 2;">
+                                <label for="footer-message">HOW CAN I HELP?</label>
+                                <textarea id="footer-message" name="message" class="wd-input" required placeholder="Tell me a bit about your business goals..."></textarea>
+                            </div>
+
+                            <div class="wd-drawer-submit-row wd-drawer-stagger" style="--stagger: 3;">
+                                <button type="submit" class="btn btn-filled wd-drawer-submit">REQUEST FREE QUOTE</button>
+                                <div id="footer-form-status" class="wd-form-status" role="status" aria-live="polite"></div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -282,6 +335,7 @@
         <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
     <script src="hero-physics.js"></script>
     <script src="logo-3d.js"></script>
+    <script src="footer-drawer.js"></script>
     <script>
         // Hero title: gradient highlight follows the cursor
         const heroTitle = document.querySelector('.hero-title');

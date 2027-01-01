@@ -1707,3 +1707,178 @@ html.theme-transition *:after {
     opacity: 0;
     animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s;
 }
+
+/* =========================================
+   EXPANDABLE FOOTER QUOTE DRAWER (SHARED)
+   ========================================= */
+.wd-expandable-footer .footer-main {
+    transition: padding 0.48s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+}
+
+.wd-expandable-footer.is-quote-open .footer-main {
+    padding: 2.5rem 4rem 2.75rem;
+    background: radial-gradient(circle at 85% 18%, rgba(var(--accent-rgb), 0.06) 0%, transparent 60%);
+}
+
+.wd-expandable-footer .footer-mark::after {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+
+.wd-expandable-footer.is-quote-open .footer-mark::after {
+    transform: scale(1.22);
+}
+
+.wd-quote-toggle-btn {
+    gap: 0.65rem;
+}
+
+.wd-quote-toggle-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wd-expandable-footer.is-quote-open .wd-quote-toggle-btn {
+    background: transparent;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.wd-expandable-footer.is-quote-open .wd-quote-toggle-btn:hover {
+    background: rgba(var(--accent-rgb), 0.1);
+}
+
+.wd-expandable-footer.is-quote-open .wd-quote-toggle-glyph {
+    transform: rotate(180deg);
+}
+
+.wd-footer-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+        grid-template-rows 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.36s ease;
+}
+
+.wd-expandable-footer.is-quote-open .wd-footer-drawer {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.wd-footer-drawer-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.wd-drawer-form {
+    padding-top: 2.25rem;
+}
+
+.wd-form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.wd-field {
+    margin-bottom: 1.25rem;
+}
+
+.wd-field label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+}
+
+.wd-input {
+    width: 100%;
+    padding: 0.95rem 1.1rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    cursor: text !important;
+}
+
+.wd-input::placeholder {
+    color: rgba(var(--ink-rgb), 0.32);
+}
+
+.wd-input:focus {
+    border-color: var(--accent);
+}
+
+textarea.wd-input {
+    min-height: 132px;
+    resize: vertical;
+}
+
+.wd-drawer-submit-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+.wd-drawer-submit {
+    min-width: 240px;
+}
+
+.wd-form-status {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    min-height: 1.2em;
+}
+
+.wd-form-status.is-ok {
+    color: var(--accent);
+}
+
+.wd-form-status.is-err {
+    color: #F24E1E;
+}
+
+.wd-drawer-stagger {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 0.38s ease,
+        transform 0.46s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0s;
+}
+
+.wd-expandable-footer.is-quote-open .wd-drawer-stagger {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(0.08s + var(--stagger, 0) * 0.055s);
+}
+
+@media (max-width: 768px) {
+    .wd-form-row-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .wd-expandable-footer.is-quote-open .footer-main {
+        padding: 2rem 1.75rem 2.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wd-footer-drawer,
+    .wd-drawer-stagger,
+    .wd-quote-toggle-glyph {
+        transition: none !important;
+    }
+}
