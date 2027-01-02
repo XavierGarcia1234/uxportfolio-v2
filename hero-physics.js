@@ -65,7 +65,13 @@
     let hoverLogo = null;
     let suppressClick = false;
     let spilled = false;
+    let hasInteracted = false;
     let frameCount = 0;
+
+    // Periodic idle attention shake so visitors immediately notice the box is interactive
+    const FIRST_JIGGLE_MS = 1350;
+    const JIGGLE_PERIOD_MS = 2800;
+    const JIGGLE_DURATION_MS = 540;
 
     /* ---------- helpers ---------- */
     const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
@@ -133,18 +139,53 @@
         };
     }
 
+    function getIdleJiggle(t) {
+        if (reduceMotion || hasInteracted || spilled || t < FIRST_JIGGLE_MS) return null;
+        const elapsed = (t - FIRST_JIGGLE_MS) % JIGGLE_PERIOD_MS;
+        if (elapsed > JIGGLE_DURATION_MS) return null;
+
+        const p = elapsed / JIGGLE_DURATION_MS; // 0..1
+        const s = state.scale || 1;
+
+        // Gentle upward hop followed by a subtle secondary rebound
+        let dy = 0;
+        if (p < 0.42) {
+            dy = -Math.sin((p / 0.42) * Math.PI) * 12 * s;
+        } else if (p < 0.72) {
+            dy = -Math.sin(((p - 0.42) / 0.30) * Math.PI) * 4 * s;
+        }
+
+        // Gentle 3-cycle damped horizontal jiggle to jostle the tool logos inside
+        const env = Math.sin(p * Math.PI) * (1 - p * 0.35);
+        const dx = Math.sin(p * Math.PI * 6) * env * 13 * s;
+
+        return { dx, dy };
+    }
+
     function driveBox() {
         const o = boxOrigin();
+        let jiggling = false;
 
         if (drag && drag.type === 'box') {
             const target = clampBoxTarget({ x: pointer.x - drag.offset.x, y: pointer.y - drag.offset.y });
             boxVel.x = (target.x - o.x) * 0.35;
             boxVel.y = (target.y - o.y) * 0.35;
         } else {
-            // Damped spring back home, with a gentle idle bob
-            const bob = reduceMotion ? 0 : Math.sin(engine.timing.timestamp * 0.0015) * 4;
-            boxVel.x = (boxVel.x + (state.home.x - o.x) * 0.012) * 0.86;
-            boxVel.y = (boxVel.y + (state.home.y + bob - o.y) * 0.012) * 0.86;
+            const t = engine.timing.timestamp;
+            const bob = reduceMotion ? 0 : Math.sin(t * 0.0015) * 4;
+            const jiggle = !drag ? getIdleJiggle(t) : null;
+
+            if (jiggle) {
+                jiggling = true;
+                const targetX = state.home.x + jiggle.dx;
+                const targetY = state.home.y + bob + jiggle.dy;
+                boxVel.x = (targetX - o.x) * 0.24;
+                boxVel.y = (targetY - o.y) * 0.24;
+            } else {
+                // Damped spring back home, with a gentle idle bob
+                boxVel.x = (boxVel.x + (state.home.x - o.x) * 0.012) * 0.86;
+                boxVel.y = (boxVel.y + (state.home.y + bob - o.y) * 0.012) * 0.86;
+            }
         }
 
         const m = Math.hypot(boxVel.x, boxVel.y);
@@ -154,9 +195,11 @@
         }
         Body.setVelocity(box, { x: boxVel.x / TS, y: boxVel.y / TS });
 
-        // Tilt against the direction of travel, like carrying something heavy
-        const targetAngle = clamp(-boxVel.x * 0.022, -0.42, 0.42);
-        Body.setAngularVelocity(box, ((targetAngle - box.angle) * 0.12) / TS);
+        // Tilt against the direction of travel (amplified slightly during idle attention jiggle)
+        const tiltGain = jiggling ? 0.032 : 0.022;
+        const tiltEase = jiggling ? 0.18 : 0.12;
+        const targetAngle = clamp(-boxVel.x * tiltGain, -0.42, 0.42);
+        Body.setAngularVelocity(box, ((targetAngle - box.angle) * tiltEase) / TS);
 
         // Cancel gravity on the box (applied by the engine right after this)
         box.force.y -= box.mass * engine.gravity.y * engine.gravity.scale;
@@ -317,7 +360,7 @@
 
     function updateSpill() {
         const { w, h } = state.dims;
-        const outside = logos.some(({ body }) => {
+        const outside = hasInteracted && logos.some(({ body }) => {
             const l = toBoxLocal(body.position);
             return Math.abs(l.x) > w / 2 || l.y < -h / 2 - LOGO_SIZE * 0.5 || l.y > h / 2;
         });
@@ -394,6 +437,7 @@
             const o = boxOrigin();
             drag = { type: 'box', offset: { x: p.x - o.x, y: p.y - o.y } };
         }
+        hasInteracted = true;
         document.body.classList.add('is-grabbing');
         hud.classList.add('is-used');
         hero.classList.add('is-used');
@@ -502,7 +546,4 @@
     if (ctas) ctas.addEventListener('animationend', remeasure);
     if (document.fonts) document.fonts.ready.then(remeasure);
     setTimeout(remeasure, 1300);
-
-    // A little hop once it fades in, hinting that it's alive
-    if (!reduceMotion) setTimeout(() => { if (!drag) boxVel.y = -3; }, 1800);
 })();
