@@ -12,8 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=2">
-    <link rel="stylesheet" href="web-design.css?v=7">
+    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="web-design.css?v=9">
 
     <!-- Supabase Client (powers quote form & Owner Portal inbox) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
@@ -37,11 +37,11 @@
             <a href="index.html" class="nav-brand" aria-label="Xavier — home">
                 <img src="assets/xlogo.svg" alt="Xavier" class="nav-logo">
             </a>
-            <div class="nav-links">
-                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
-                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                </button>
+            <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+            <div class="nav-links" id="nav-drawer">
                 <a href="design-system.html" class="nav-text">SYSTEM</a>
                 <a href="index.html#about" class="nav-text">ABOUT</a>
 
@@ -58,6 +58,13 @@
 
                 <a href="#quote" class="btn-primary">LET'S TALK</a>
             </div>
+            <a href="#quote" class="btn-primary nav-mobile-cta">LET'S TALK</a>
+            <button type="button" class="nav-burger" id="nav-burger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+                <span class="nav-burger-box" aria-hidden="true">
+                    <span class="nav-burger-line"></span>
+                    <span class="nav-burger-line"></span>
+                </span>
+            </button>
         </nav>
 
         <!-- 00 / Hero Section -->
@@ -292,6 +299,23 @@
                     </button>
                 </div>
 
+                <!-- Dedicated Mobile Carousel Stepper (unobstructed video + swipe dots) -->
+                <div class="wd-carousel-mobile-bar" aria-label="Showcase navigation">
+                    <button type="button" class="wd-carousel-mobile-btn" id="btn-prev-mobile" aria-label="Previous client project">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        <span>PREV</span>
+                    </button>
+                    <div class="wd-carousel-dots" id="showcase-dots" role="tablist" aria-label="Select client showcase">
+                        <button type="button" class="wd-carousel-dot" data-slide="0" aria-label="Project 1: Sparkle Window Cleaning"></button>
+                        <button type="button" class="wd-carousel-dot is-active" data-slide="1" aria-label="Project 2: Majestic Garage Doors"></button>
+                        <button type="button" class="wd-carousel-dot" data-slide="2" aria-label="Project 3: Abby Roofing"></button>
+                    </div>
+                    <button type="button" class="wd-carousel-mobile-btn" id="btn-next-mobile" aria-label="Next client project">
+                        <span>NEXT</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+
                 <div class="wd-showcase-footer">
                     <div class="wd-showcase-info">
                         <div class="wd-showcase-meta">
@@ -325,6 +349,20 @@
                 </p>
             </div>
 
+            <!-- Mobile HUD Pillar Switcher (synced with swipeable feature carousel below) -->
+            <div class="wd-features-mobile-tabs" id="wd-features-tabs" role="tablist" aria-label="Website value pillars">
+                <button type="button" class="wd-features-tab is-active" data-feature="0" role="tab" aria-selected="true">
+                    <span>01</span> SEARCH SEO
+                </button>
+                <button type="button" class="wd-features-tab" data-feature="1" role="tab" aria-selected="false">
+                    <span>02</span> FAST DELIVERY
+                </button>
+                <button type="button" class="wd-features-tab" data-feature="2" role="tab" aria-selected="false">
+                    <span>03</span> MOBILE UX
+                </button>
+            </div>
+
+            <div class="wd-features-track" id="wd-features-track">
             <!-- Feature 01: Get Found, Get Hired -->
             <div class="wd-feature-row reveal">
                 <div class="wd-feature-copy border-right">
@@ -495,6 +533,7 @@
                         <div class="wd-phone-cta">TAP TO BOOK NOW →</div>
                     </div>
                 </div>
+            </div>
             </div>
         </section>
 
@@ -1057,7 +1096,8 @@
         </button>
     </div>
 
+    <script src="mobile-nav.js?v=1"></script>
     <script src="logo-3d.js?v=2"></script>
-    <script src="web-design.js?v=5"></script>
+    <script src="web-design.js?v=6"></script>
 </body>
 </html>

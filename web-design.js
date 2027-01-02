@@ -55,6 +55,20 @@
             });
         }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
         revealElements.forEach((el) => revealObserver.observe(el));
+
+        // Pre-reveal horizontal carousel slides as soon as their parent section enters view
+        ['wd-features-track', 'wd-reviews-track'].forEach((trackId) => {
+            const trackEl = document.getElementById(trackId);
+            if (!trackEl) return;
+            new IntersectionObserver((entries, obs) => {
+                if (!entries[0] || !entries[0].isIntersecting) return;
+                trackEl.querySelectorAll('.reveal').forEach((card) => {
+                    card.classList.add('visible');
+                    revealObserver.unobserve(card);
+                });
+                obs.unobserve(trackEl);
+            }, { threshold: 0.05 }).observe(trackEl);
+        });
     } else {
         revealElements.forEach((el) => el.classList.add('visible'));
     }
@@ -120,6 +134,8 @@
         requestAnimationFrame(tickBrowserScroll);
 
         scrollContent.addEventListener('pointerdown', (e) => {
+            // Let touch users vertically scroll the page smoothly without getting trapped in the hero preview
+            if (e.pointerType === 'touch') return;
             isDragging = true;
             ptrId = e.pointerId;
             startY = e.clientY - scrollPos;
@@ -458,11 +474,15 @@
     }
 
     /* =========================================
-       5. 3D VIDEO SHOWCASE CAROUSEL
+       5. 3D VIDEO SHOWCASE CAROUSEL (ARROWS + MOBILE DOTS + TOUCH SWIPE)
        ========================================= */
     const carouselCards = Array.from(document.querySelectorAll('.wd-carousel-card'));
+    const carouselStage = document.querySelector('.wd-carousel-stage');
     const btnPrev = document.getElementById('btn-prev');
     const btnNext = document.getElementById('btn-next');
+    const btnPrevMobile = document.getElementById('btn-prev-mobile');
+    const btnNextMobile = document.getElementById('btn-next-mobile');
+    const carouselDots = Array.from(document.querySelectorAll('.wd-carousel-dot'));
     const showcaseIdxEl = document.getElementById('showcase-idx');
     const showcaseTitleEl = document.getElementById('showcase-title');
     const showcaseDescEl = document.getElementById('showcase-desc');
@@ -475,6 +495,10 @@
 
         function syncCarousel() {
             const total = carouselCards.length;
+            carouselDots.forEach((dot, idx) => {
+                dot.classList.toggle('is-active', idx === currentIndex);
+            });
+
             carouselCards.forEach((card, idx) => {
                 card.classList.remove('is-active', 'is-prev', 'is-next', 'is-hidden-prev', 'is-hidden-next');
                 const video = card.querySelector('.wd-showcase-video');
@@ -514,26 +538,62 @@
             });
         }
 
-        if (btnPrev) {
-            btnPrev.addEventListener('click', () => {
-                currentIndex = (currentIndex - 1 + carouselCards.length) % carouselCards.length;
-                syncCarousel();
-            });
+        function goPrevSlide() {
+            currentIndex = (currentIndex - 1 + carouselCards.length) % carouselCards.length;
+            syncCarousel();
         }
 
-        if (btnNext) {
-            btnNext.addEventListener('click', () => {
-                currentIndex = (currentIndex + 1) % carouselCards.length;
-                syncCarousel();
+        function goNextSlide() {
+            currentIndex = (currentIndex + 1) % carouselCards.length;
+            syncCarousel();
+        }
+
+        if (btnPrev) btnPrev.addEventListener('click', goPrevSlide);
+        if (btnNext) btnNext.addEventListener('click', goNextSlide);
+        if (btnPrevMobile) btnPrevMobile.addEventListener('click', goPrevSlide);
+        if (btnNextMobile) btnNextMobile.addEventListener('click', goNextSlide);
+
+        carouselDots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                const idx = parseInt(dot.getAttribute('data-slide'), 10);
+                if (!Number.isNaN(idx) && idx >= 0 && idx < carouselCards.length) {
+                    currentIndex = idx;
+                    syncCarousel();
+                }
             });
+        });
+
+        // Touch swipe support on mobile showcase stage
+        if (carouselStage) {
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let swiping = false;
+
+            carouselStage.addEventListener('touchstart', (e) => {
+                if (!e.touches || e.touches.length !== 1) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+                swiping = true;
+            }, { passive: true });
+
+            carouselStage.addEventListener('touchend', (e) => {
+                if (!swiping || !e.changedTouches || e.changedTouches.length === 0) return;
+                swiping = false;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    if (dx < 0) goNextSlide();
+                    else goPrevSlide();
+                }
+            }, { passive: true });
         }
 
         carouselCards.forEach((card) => {
             card.addEventListener('click', () => {
-                if (card.classList.contains('is-prev') && btnPrev) {
-                    btnPrev.click();
-                } else if (card.classList.contains('is-next') && btnNext) {
-                    btnNext.click();
+                if (card.classList.contains('is-prev')) {
+                    goPrevSlide();
+                } else if (card.classList.contains('is-next')) {
+                    goNextSlide();
                 } else if (card.classList.contains('is-active')) {
                     const link = card.getAttribute('data-link');
                     if (link) window.open(link, '_blank', 'noopener');
@@ -553,6 +613,53 @@
         }
 
         syncCarousel();
+    }
+
+    /* =========================================
+       5B. MOBILE VALUE PILLARS TABBED SNAP CAROUSEL
+       ========================================= */
+    const featuresTrack = document.getElementById('wd-features-track');
+    const featureTabs = Array.from(document.querySelectorAll('.wd-features-tab'));
+
+    if (featuresTrack && featureTabs.length > 0) {
+        const featureSlides = Array.from(featuresTrack.querySelectorAll('.wd-feature-row'));
+
+        function setActiveFeatureTab(activeIdx) {
+            featureTabs.forEach((tab, idx) => {
+                const isActive = idx === activeIdx;
+                tab.classList.toggle('is-active', isActive);
+                tab.setAttribute('aria-selected', String(isActive));
+            });
+        }
+
+        featureTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const idx = parseInt(tab.getAttribute('data-feature'), 10);
+                const slide = featureSlides[idx];
+                if (!slide) return;
+                setActiveFeatureTab(idx);
+                featuresTrack.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+            });
+        });
+
+        let featureScrollRaf = 0;
+        featuresTrack.addEventListener('scroll', () => {
+            if (featureScrollRaf) return;
+            featureScrollRaf = requestAnimationFrame(() => {
+                featureScrollRaf = 0;
+                const scrollLeft = featuresTrack.scrollLeft;
+                let closestIdx = 0;
+                let minDist = Infinity;
+                featureSlides.forEach((slide, idx) => {
+                    const dist = Math.abs(slide.offsetLeft - scrollLeft);
+                    if (dist < minDist) {
+                        minDist = dist;
+                        closestIdx = idx;
+                    }
+                });
+                setActiveFeatureTab(closestIdx);
+            });
+        }, { passive: true });
     }
 
     /* =========================================
@@ -688,7 +795,9 @@
 
             const startTime = performance.now();
             const duration = 560;
-            const navHeight = 60;
+            const navEl = document.querySelector('.top-nav');
+            const navHeight = navEl ? navEl.offsetHeight : 60;
+            const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
             function trackUpwardExpand(now) {
                 const p = Math.min(1, (now - startTime) / duration);
@@ -706,7 +815,7 @@
 
                 if (p < 1) {
                     drawerScrollRaf = requestAnimationFrame(trackUpwardExpand);
-                } else {
+                } else if (!isTouch) {
                     const firstInput = document.getElementById('footer-name');
                     if (firstInput) firstInput.focus({ preventScroll: true });
                 }

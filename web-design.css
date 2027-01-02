@@ -125,6 +125,8 @@
     border: 1px solid rgba(var(--accent-rgb), 0.45);
     color: var(--accent);
     font-size: 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .wd-browser-viewport {
@@ -140,6 +142,12 @@
     padding: 1rem;
     will-change: transform;
     touch-action: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .wd-scroll-content {
+        touch-action: pan-y;
+    }
 }
 
 .wd-scroll-content,
@@ -828,6 +836,8 @@
     letter-spacing: 0.06em;
     color: var(--ink-muted);
     text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .wd-crm-item-service {
@@ -1743,8 +1753,23 @@ textarea.wd-input {
     display: block;
 }
 
+/* Mobile-only controls (hidden on desktop) */
+.wd-carousel-mobile-bar,
+.wd-features-mobile-tabs {
+    display: none;
+}
+
+.wd-features-track {
+    display: block;
+}
+
+.wd-footer-top {
+    display: flex;
+    flex-direction: column;
+}
+
 /* =========================================
-   RESPONSIVE FALLBACKS
+   RESPONSIVE / MOBILE OPTIMIZATION
    ========================================= */
 @media (max-width: 1024px) {
     .wd-hero,
@@ -1753,18 +1778,77 @@ textarea.wd-input {
     .wd-crm-grid,
     .wd-faq-layout,
     .wd-quote-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wd-hero {
+        min-height: auto;
+    }
+
+    /* Hide desktop right-pointing arrow hint once hero stacks to 1 column */
+    .wd-hero-content .hint-wrapper {
+        display: none;
+    }
+
+    /* Ensure copy always leads above graphic stage when stacked (fixes Feature 02 zig-zag order) */
+    .wd-feature-row {
+        min-height: auto;
+    }
+
+    .wd-feature-copy {
+        order: 1;
+        padding: 3rem 2.25rem;
+    }
+
+    .wd-feature-stage {
+        order: 2;
+        padding: 2.5rem 2.25rem;
+    }
+
+    .wd-crm-grid {
+        min-height: auto;
     }
 
     .wd-hero-content.border-right,
     .wd-feature-copy.border-right,
-    .wd-feature-stage.border-right,
     .wd-crm-copy.border-right,
     .wd-faq-intro.border-right,
     .wd-quote-copy.border-right,
     .wd-stat-cell.border-right {
         border-right: none;
         border-bottom: 1px solid var(--line);
+    }
+
+    /* Feature 02 had border-right on stage; when reordered below copy, copy gets the divider */
+    .wd-feature-stage.border-right {
+        border-right: none;
+    }
+
+    .wd-feature-row .wd-feature-copy {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .wd-hero-content,
+    .wd-crm-copy,
+    .wd-faq-intro,
+    .wd-quote-copy,
+    .wd-form-cell,
+    .wd-section-intro {
+        padding: 2.75rem 2.25rem;
+    }
+
+    .wd-section-intro {
+        gap: 1.5rem;
+    }
+
+    .wd-reviews-header-actions {
+        justify-content: space-between;
+    }
+
+    .wd-stat-cell {
+        padding: 2.5rem 2.25rem;
+        min-height: auto;
+        gap: 1rem;
     }
 
     .wd-subnav {
@@ -1784,36 +1868,531 @@ textarea.wd-input {
 }
 
 @media (max-width: 768px) {
+    /* Consistent 1.25rem mobile horizontal grid rhythm */
     .wd-hero-content,
-    .wd-feature-copy,
     .wd-crm-copy,
     .wd-faq-intro,
     .wd-quote-copy,
     .wd-form-cell,
     .wd-section-intro {
-        padding: 2.5rem 1.75rem;
+        padding: 1.85rem 1.25rem;
+    }
+
+    .wd-section-intro {
+        gap: 1rem;
+    }
+
+    .wd-section-title,
+    .wd-crm-copy h2,
+    .wd-faq-intro h2,
+    .wd-quote-copy h2 {
+        font-size: clamp(1.75rem, 7.2vw, 2.35rem);
+        line-height: 1.08;
+    }
+
+    .wd-section-lead {
+        font-size: 0.96rem;
+    }
+
+    /* 00 / Hero Compact Mobile Preview */
+    .wd-hero-content .hero-title {
+        font-size: clamp(2.1rem, 8.6vw, 2.9rem);
+        margin-bottom: 1rem;
+    }
+
+    .wd-hero-visual {
+        padding: 1.5rem 1.25rem 2rem;
+    }
+
+    .wd-browser-mockup {
+        height: 270px;
+        max-width: 100%;
+        transform: rotateY(-3deg) rotateX(2deg);
+    }
+
+    .wd-window-bar {
+        padding: 0.65rem 0.85rem;
+        font-size: 9px;
+    }
+
+    .wd-win-dots {
+        gap: 4px;
+        margin-right: 0.25rem;
+    }
+
+    .wd-win-dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    /* 01 / Video Showcase Carousel — Edge-to-Edge Video + Dedicated Stepper Bar */
+    .wd-showcase-body {
+        padding: 1.25rem 1rem 1.75rem;
     }
 
     .wd-carousel-stage {
-        height: 300px;
+        height: auto;
+        aspect-ratio: 16 / 10.6;
+        min-height: 215px;
+        touch-action: pan-y;
+    }
+
+    .wd-carousel-arrow {
+        display: none;
+    }
+
+    .wd-carousel-card {
+        width: 100%;
+        max-height: none;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    .wd-carousel-card.is-prev,
+    .wd-carousel-card.is-next {
+        opacity: 0;
+        pointer-events: none;
+        transform: translate3d(0, 0, -80px) scale(0.94);
+    }
+
+    .wd-carousel-mobile-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 0.75rem;
+        border: 1px solid var(--line);
+        background: var(--bg-raised);
+        height: 44px;
+    }
+
+    .wd-carousel-mobile-btn {
+        height: 100%;
+        padding: 0 1rem;
+        background: transparent;
+        border: none;
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        cursor: pointer !important;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .wd-carousel-mobile-btn:first-child {
+        border-right: 1px solid var(--line);
+    }
+
+    .wd-carousel-mobile-btn:last-child {
+        border-left: 1px solid var(--line);
+    }
+
+    .wd-carousel-mobile-btn:active {
+        background: var(--accent);
+        color: var(--accent-ink);
+    }
+
+    .wd-carousel-dots {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+    }
+
+    .wd-carousel-dot {
+        width: 20px;
+        height: 6px;
+        border: 1px solid var(--line);
+        background: rgba(var(--ink-rgb), 0.12);
+        padding: 0;
+        cursor: pointer !important;
+        transition: background 0.2s ease, border-color 0.2s ease, width 0.25s ease;
+    }
+
+    .wd-carousel-dot.is-active {
+        width: 30px;
+        background: var(--accent);
+        border-color: var(--accent);
     }
 
     .wd-showcase-footer {
+        margin-top: 0.75rem;
+        padding: 1.25rem;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+        gap: 1.15rem;
     }
 
+    .wd-showcase-meta {
+        flex-wrap: wrap;
+        gap: 0.5rem 0.65rem;
+    }
+
+    .wd-showcase-meta #showcase-live-link {
+        margin-left: 0 !important;
+    }
+
+    .wd-showcase-info h3 {
+        font-size: 1.28rem;
+    }
+
+    .wd-showcase-info p {
+        font-size: 0.9rem;
+    }
+
+    .wd-showcase-footer > .btn {
+        width: 100%;
+    }
+
+    /* 02 / Why a Website — Synced HUD Tab Bar + Horizontal Peek-Card Carousel */
+    .wd-features-mobile-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-bottom: 1px solid var(--line);
+        background: var(--bg-raised);
+    }
+
+    .wd-features-tab {
+        min-height: 46px;
+        padding: 0.5rem 0.35rem;
+        background: transparent;
+        border: none;
+        border-right: 1px solid var(--line);
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        white-space: nowrap;
+        position: relative;
+        cursor: pointer !important;
+        transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .wd-features-tab:last-child {
+        border-right: none;
+    }
+
+    .wd-features-tab span {
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    .wd-features-tab.is-active {
+        color: var(--ink);
+        background: rgba(var(--accent-rgb), 0.08);
+    }
+
+    .wd-features-tab.is-active::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: var(--accent);
+    }
+
+    .wd-features-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .wd-features-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .wd-features-track .wd-feature-row {
+        flex: 0 0 88vw;
+        scroll-snap-align: start;
+        border-right: 1px solid var(--line);
+        border-bottom: none;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .wd-features-track .wd-feature-row:last-child {
+        flex: 0 0 100vw;
+        border-right: none;
+    }
+
+    .wd-feature-copy {
+        padding: 1.5rem 1.25rem;
+        flex: 1;
+    }
+
+    .wd-feature-copy h3 {
+        font-size: 1.45rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .wd-feature-copy p {
+        font-size: 0.93rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .wd-check-list {
+        margin: 0.35rem 0 1.35rem;
+        gap: 0.5rem;
+    }
+
+    .wd-check-list li {
+        font-size: 10px;
+    }
+
+    .wd-feature-copy .btn {
+        width: 100%;
+    }
+
+    .wd-feature-stage {
+        padding: 1.25rem 1rem;
+    }
+
+    .wd-hud-card-body {
+        padding: 1.15rem;
+    }
+
+    .wd-speed-gauge {
+        padding: 1.25rem 1rem;
+        gap: 0.85rem;
+    }
+
+    .wd-bolt-ring {
+        width: 58px;
+        height: 58px;
+    }
+
+    .wd-phone-mock {
+        width: 178px;
+        height: 252px;
+        padding: 0.65rem;
+        gap: 0.5rem;
+    }
+
+    .wd-phone-hero {
+        height: 76px;
+        padding: 0.55rem;
+    }
+
+    .wd-phone-mock .wd-wire-box {
+        min-height: 42px !important;
+        padding: 0.55rem;
+    }
+
+    /* 03 / Owner Portal CRM — Unclipped Window + Horizontal Swipeable Lead Strip */
+    .wd-crm-copy,
+    .wd-crm-stage,
+    .wd-crm-window,
+    .wd-crm-app,
     .wd-crm-split,
-    .wd-form-row-2,
-    .wd-admin-inbox.is-active {
+    .wd-crm-list,
+    .wd-crm-detail {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .wd-crm-stage {
+        padding: 1.25rem 1rem 1.75rem;
+    }
+
+    .wd-crm-window {
+        width: 100%;
+        height: auto;
+        min-height: 430px;
+    }
+
+    .wd-crm-login-overlay {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .wd-crm-split {
+        grid-template-columns: minmax(0, 1fr);
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .wd-crm-list {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        flex-shrink: 0;
+    }
+
+    .wd-crm-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .wd-crm-item {
+        flex: 0 0 205px;
+        border-bottom: none;
+        border-right: 1px solid var(--line);
+        padding: 0.85rem 0.95rem;
+    }
+
+    .wd-crm-item.is-active::before {
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: 0;
+        width: auto;
+        height: 2.5px;
+    }
+
+    .wd-crm-detail {
+        padding: 1.15rem 1rem;
+        overflow-y: visible;
+    }
+
+    .wd-crm-detail-name {
+        font-size: 1.15rem;
+    }
+
+    .wd-crm-contact-row {
         grid-template-columns: 1fr;
     }
 
+    /* 04 / Impact Metrics — Compact Single-Viewport Telemetry Stack */
+    .wd-stat-cell {
+        padding: 1.4rem 1.25rem;
+        min-height: auto;
+        gap: 0.55rem;
+    }
+
+    .wd-stat-num {
+        font-size: clamp(2.75rem, 12vw, 3.6rem);
+    }
+
+    .wd-stat-trend {
+        width: 32px;
+        height: 32px;
+    }
+
+    .wd-stat-desc {
+        font-size: 0.95rem;
+        max-width: 100%;
+    }
+
+    /* 05 / Client Reviews — Smooth Peek Snap Cards */
+    .wd-reviews-header-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+
+    .wd-reviews-arrows .wd-carousel-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .wd-review-card {
+        flex: 0 0 85vw;
+        padding: 1.75rem 1.25rem;
+    }
+
+    .wd-review-quote {
+        font-size: 0.98rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .wd-reviewer {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    /* 06 / FAQ */
+    .wd-faq-intro {
+        gap: 1.25rem;
+    }
+
     .wd-faq-trigger {
-        padding: 1.5rem 1.75rem;
+        padding: 1.25rem;
+        gap: 0.85rem;
+    }
+
+    .wd-faq-q {
+        font-size: 1.04rem;
+        line-height: 1.32;
     }
 
     .wd-faq-answer {
-        padding: 0 1.75rem 1.5rem 1.75rem;
+        padding: 0 1.25rem 1.35rem 2.75rem;
+        font-size: 0.93rem;
+    }
+
+    /* 07 / Quote Form & 16px Anti-Zoom Inputs */
+    .wd-quote-copy {
+        gap: 1.5rem;
+    }
+
+    .wd-form-row-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .wd-input {
+        font-size: 16px;
+        padding: 0.85rem 1rem;
+    }
+
+    .wd-drawer-submit {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .wd-expandable-footer.is-quote-open .footer-main {
+        padding: 1.75rem 1.25rem 2rem;
+    }
+
+    /* Admin Modal Mobile Fit */
+    .wd-admin-modal {
+        padding: 0.65rem;
+    }
+
+    .wd-admin-dialog {
+        height: 88vh;
+        height: 88dvh;
+    }
+
+    .wd-admin-head {
+        padding: 0.85rem 1rem;
+        gap: 0.75rem;
+    }
+
+    .wd-admin-head .hud-title {
+        font-size: 9.5px;
+    }
+
+    .wd-admin-login {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .wd-admin-inbox.is-active {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(140px, 34%) 1fr;
+    }
+
+    .wd-inbox-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .wd-inbox-detail-pane {
+        padding: 1.25rem 1rem;
     }
 }

@@ -53,7 +53,7 @@
     });
     const world = engine.world;
 
-    const state = { heroW: 0, heroH: 0, scale: 0, dims: null, home: { x: 0, y: 0 }, zone: null };
+    const state = { heroW: 0, heroH: 0, scale: 0, logoSize: LOGO_SIZE, dims: null, home: { x: 0, y: 0 }, zone: null };
     const boxVel = { x: 0, y: 0 };
     const wobble = { x: 0, y: 0 };
     const pointer = { x: 0, y: 0 };
@@ -97,7 +97,7 @@
         stage.style.setProperty('--bh', `${h}px`);
         stage.style.setProperty('--bd', `${d}px`);
         stage.style.setProperty('--bf', `${f}px`);
-        stage.style.setProperty('--logo', `${LOGO_SIZE}px`);
+        stage.style.setProperty('--logo', `${state.logoSize}px`);
     }
 
     function buildBox(origin) {
@@ -269,12 +269,24 @@
         state.heroW = hr.width;
         state.heroH = hr.height;
 
-        const scale = clamp(vr.width / 420, 0.78, 1);
+        // Scale down proportionally on mobile viewports so there is ample horizontal shake room
+        const mobileCap = state.heroW <= 640 ? state.heroW / 530 : 1;
+        const scale = clamp(Math.min(vr.width / 420, mobileCap), 0.66, 1);
         const rescaled = Math.abs(scale - state.scale) > 0.01;
         if (rescaled) {
             state.scale = scale;
+            state.logoSize = Math.round(LOGO_SIZE * scale);
             state.dims = { w: 210 * scale, h: 170 * scale, d: 150 * scale, f: 68 * scale };
             applyDims();
+            if (logos.length > 0) {
+                logos.forEach(logo => {
+                    const ratio = state.logoSize / logo.size;
+                    if (Math.abs(ratio - 1) > 0.005) {
+                        Body.scale(logo.body, ratio, ratio);
+                        logo.size = state.logoSize;
+                    }
+                });
+            }
         }
 
         const vx = vr.left - hr.left, vy = vr.top - hr.top;
@@ -302,16 +314,17 @@
             el.appendChild(document.createElement('i'));
             logoLayer.appendChild(el);
 
-            const body = Bodies.rectangle(0, 0, LOGO_SIZE, LOGO_SIZE, {
+            const sz = state.logoSize;
+            const body = Bodies.rectangle(0, 0, sz, sz, {
                 label: name,
-                chamfer: { radius: LOGO_SIZE * 0.28 },
+                chamfer: { radius: sz * 0.28 },
                 density: 0.0015,
                 friction: 0.3,
                 frictionAir: 0.012,
                 restitution: 0.35,
                 collisionFilter: { group: 0, category: CAT_LOGO, mask: CAT_BOX | CAT_LOGO | CAT_STATIC }
             });
-            logos.push({ el, body });
+            logos.push({ el, body, size: sz });
         });
         Composite.add(world, logos.map(l => l.body));
     }
@@ -329,13 +342,14 @@
     function packLogos(dropIn) {
         if (drag && drag.type === 'logo') endDrag();
         const { w, h } = state.dims;
+        const sz = state.logoSize;
         const cols = 3, gapX = w / cols;
         logos.forEach((logo, i) => {
             const col = i % cols, row = Math.floor(i / cols);
             const x = (col - (cols - 1) / 2) * gapX + (Math.random() - 0.5) * 6;
             const y = dropIn
-                ? -h / 2 - LOGO_SIZE - row * (LOGO_SIZE + 16) - i * 4
-                : h / 2 - LOGO_SIZE / 2 - 4 - row * (LOGO_SIZE + 6);
+                ? -h / 2 - sz - row * (sz + 14) - i * 4
+                : h / 2 - sz / 2 - 4 - row * (sz + 5);
             placeLogo(logo, { x, y });
         });
     }
@@ -360,9 +374,10 @@
 
     function updateSpill() {
         const { w, h } = state.dims;
+        const sz = state.logoSize;
         const outside = hasInteracted && logos.some(({ body }) => {
             const l = toBoxLocal(body.position);
-            return Math.abs(l.x) > w / 2 || l.y < -h / 2 - LOGO_SIZE * 0.5 || l.y > h / 2;
+            return Math.abs(l.x) > w / 2 || l.y < -h / 2 - sz * 0.5 || l.y > h / 2;
         });
         if (outside !== spilled) {
             spilled = outside;
@@ -462,8 +477,9 @@
     window.addEventListener('pointercancel', endDrag);
     window.addEventListener('blur', endDrag);
 
-    // Block page scroll on touch while dragging (pointerdown fires before touchstart)
+    // Block page scroll on touch while actively dragging the box or a logo (normal scroll works everywhere else)
     hero.addEventListener('touchstart', e => { if (drag) e.preventDefault(); }, { passive: false });
+    window.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, { passive: false });
 
     hero.addEventListener('click', e => {
         if (!suppressClick) return;
@@ -487,7 +503,7 @@
         box3dBack.style.transform = view;
         box3dFront.style.transform = view;
 
-        const half = LOGO_SIZE / 2;
+        const half = state.logoSize / 2;
         for (const { el, body } of logos) {
             el.style.transform = `translate3d(${body.position.x - half}px, ${body.position.y - half}px, 0) rotate(${body.angle}rad)`;
         }

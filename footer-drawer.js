@@ -43,7 +43,9 @@
 
             const startTime = performance.now();
             const duration = 560;
-            const navHeight = 60;
+            const navEl = document.querySelector('.top-nav');
+            const navHeight = navEl ? navEl.offsetHeight : 60;
+            const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
             function trackUpwardExpand(now) {
                 const p = Math.min(1, (now - startTime) / duration);
@@ -61,7 +63,7 @@
 
                 if (p < 1) {
                     drawerScrollRaf = requestAnimationFrame(trackUpwardExpand);
-                } else {
+                } else if (!isTouch) {
                     const firstInput = document.getElementById('footer-name');
                     if (firstInput) firstInput.focus({ preventScroll: true });
                 }

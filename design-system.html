@@ -14,7 +14,7 @@
         href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 
 <body>
@@ -36,11 +36,11 @@
             <a href="index.html" class="nav-brand" aria-label="Xavier — home">
                 <img src="assets/xlogo.svg" alt="Xavier" class="nav-logo">
             </a>
-            <div class="nav-links">
-                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
-                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                </button>
+            <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+            <div class="nav-links" id="nav-drawer">
                 <a href="design-system.html" class="nav-text active">SYSTEM</a>
                 <a href="index.html#about" class="nav-text">ABOUT</a>
 
@@ -57,6 +57,13 @@
 
                 <a href="index.html#contact" class="btn-primary">LET'S TALK</a>
             </div>
+            <a href="index.html#contact" class="btn-primary nav-mobile-cta">LET'S TALK</a>
+            <button type="button" class="nav-burger" id="nav-burger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+                <span class="nav-burger-box" aria-hidden="true">
+                    <span class="nav-burger-line"></span>
+                    <span class="nav-burger-line"></span>
+                </span>
+            </button>
         </nav>
 
         <!-- Hero Section -->
@@ -71,7 +78,7 @@
                     The atomic primitives, semantic tokens, and components that power this digital experience.
                 </p>
 
-                <div style="display: flex; align-items: stretch; gap: 1rem; margin-top: 3rem;">
+                <div class="ds-hero-actions" style="display: flex; align-items: stretch; gap: 1rem; margin-top: 3rem;">
                     <div class="ds-toggle-wrapper" style="margin-top: 0; display: flex; align-items: center;">
                         <div class="hud-subtitle" style="margin-bottom: 0;">SHOW DEV TOKENS</div>
                         <label class="a11y-toggle">
@@ -216,7 +223,7 @@
 
                         <div class="type-example" style="margin-top: 2rem;">
                             <div class="type-label">H1 HERO TITLE</div>
-                            <h1 style="font-size: clamp(3rem, 5vw, 4.5rem);">Design System.</h1>
+                            <h1 style="font-size: clamp(2.25rem, 5vw, 4.5rem);">Design System.</h1>
                         </div>
                         <div class="type-example" style="margin-top: 1.5rem;">
                             <div class="type-label">H2 SECTION TITLE</div>
@@ -431,6 +438,7 @@
         </button>
     </div>
 
+    <script src="mobile-nav.js?v=1"></script>
     <script>
         // Token Toggle Logic
         const tokenToggle = document.getElementById('ds-token-toggle');

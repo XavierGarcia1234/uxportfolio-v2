@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=5">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 </head>
 <body>
@@ -33,11 +33,11 @@
             <a href="#" class="nav-brand" aria-label="Xavier — home">
                 <img src="assets/xlogo.svg" alt="Xavier" class="nav-logo">
             </a>
-            <div class="nav-links">
-                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
-                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                </button>
+            <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+            <div class="nav-links" id="nav-drawer">
                 <a href="design-system.html" class="nav-text">SYSTEM</a>
                 <a href="#about" class="nav-text">ABOUT</a>
                 
@@ -54,6 +54,13 @@
 
                 <a href="#contact" class="btn-primary">LET'S TALK</a>
             </div>
+            <a href="#contact" class="btn-primary nav-mobile-cta">LET'S TALK</a>
+            <button type="button" class="nav-burger" id="nav-burger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+                <span class="nav-burger-box" aria-hidden="true">
+                    <span class="nav-burger-line"></span>
+                    <span class="nav-burger-line"></span>
+                </span>
+            </button>
         </nav>
 
         <!-- Hero Section -->
@@ -83,6 +90,10 @@
                 </div>
             </div>
             <div class="hero-visual">
+                <div class="box-mobile-hint" aria-hidden="true">
+                    <span class="status-dot"></span>
+                    <span>TAP &amp; DRAG BOX TO SHAKE</span>
+                </div>
                 <div class="box-hud">
                     <button type="button" class="box-hud__repack" id="repack-btn">↺ REPACK THE TOOLS</button>
                 </div>
@@ -157,7 +168,7 @@
             <div class="case-studies grid-3">
                 
                 <!-- Case Study 1 -->
-                <article class="case-card border-right reveal">
+                <article id="case1" class="case-card border-right reveal">
                     <div class="card-hud">
                         <span class="card-num bg-accent">01</span>
                         <span class="card-category">PRODUCT DESIGN</span>
@@ -178,7 +189,7 @@
                 </article>
 
                 <!-- Case Study 2 -->
-                <article class="case-card border-right reveal" style="--reveal-delay: 0.1s">
+                <article id="case2" class="case-card border-right reveal" style="--reveal-delay: 0.1s">
                     <div class="card-hud">
                         <span class="card-num bg-accent">02</span>
                         <span class="card-category">WEB DESIGN</span>
@@ -199,7 +210,7 @@
                 </article>
 
                 <!-- Case Study 3 -->
-                <article class="case-card reveal" style="--reveal-delay: 0.2s">
+                <article id="case3" class="case-card reveal" style="--reveal-delay: 0.2s">
                     <div class="card-hud">
                         <span class="card-num bg-accent">03</span>
                         <span class="card-category">DESIGN OPS</span>
@@ -332,10 +343,14 @@
                 <path d="M12 15l-3.5 7"></path>
                 <path d="M12 15l3.5 7"></path>
             </svg>
-        <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
-    <script src="hero-physics.js?v=3"></script>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+    <script src="mobile-nav.js?v=1"></script>
+    <script src="hero-physics.js?v=4"></script>
     <script src="logo-3d.js"></script>
-    <script src="footer-drawer.js"></script>
+    <script src="footer-drawer.js?v=2"></script>
     <script>
         // Hero title: gradient highlight follows the cursor
         const heroTitle = document.querySelector('.hero-title');
